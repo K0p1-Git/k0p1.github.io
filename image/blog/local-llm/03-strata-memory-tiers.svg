@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="1152pt" height="464.4pt" viewBox="0 0 1152 464.4" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-23T00:12:19.982943</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 464.4 
+L 1152 464.4 
+L 1152 0 
+L 0 0 
+z
+" style="fill: #f7f5ef"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 64.8 97.2 
+L 352.8 97.2 
+Q 367.2 97.2 367.2 111.6 
+L 367.2 327.6 
+Q 367.2 342 352.8 342 
+L 64.8 342 
+Q 50.4 342 50.4 327.6 
+L 50.4 111.6 
+Q 50.4 97.2 64.8 97.2 
+z
+" clip-path="url(#p7daf66e536)" style="fill: #ffffff; stroke: #ced7d4; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 64.8 97.2 
+L 352.8 97.2 
+Q 367.2 97.2 367.2 111.6 
+L 367.2 134.64 
+Q 367.2 149.04 352.8 149.04 
+L 64.8 149.04 
+Q 50.4 149.04 50.4 134.64 
+L 50.4 111.6 
+Q 50.4 97.2 64.8 97.2 
+z
+" clip-path="url(#p7daf66e536)" style="fill: #dcede6"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 432 97.2 
+L 720 97.2 
+Q 734.4 97.2 734.4 111.6 
+L 734.4 327.6 
+Q 734.4 342 720 342 
+L 432 342 
+Q 417.6 342 417.6 327.6 
+L 417.6 111.6 
+Q 417.6 97.2 432 97.2 
+z
+" clip-path="url(#p7daf66e536)" style="fill: #ffffff; stroke: #ced7d4; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 432 97.2 
+L 720 97.2 
+Q 734.4 97.2 734.4 111.6 
+L 734.4 134.64 
+Q 734.4 149.04 720 149.04 
+L 432 149.04 
+Q 417.6 149.04 417.6 134.64 
+L 417.6 111.6 
+Q 417.6 97.2 432 97.2 
+z
+" clip-path="url(#p7daf66e536)" style="fill: #f4e4d5"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 799.2 97.2 
+L 1087.2 97.2 
+Q 1101.6 97.2 1101.6 111.6 
+L 1101.6 327.6 
+Q 1101.6 342 1087.2 342 
+L 799.2 342 
+Q 784.8 342 784.8 327.6 
+L 784.8 111.6 
+Q 784.8 97.2 799.2 97.2 
+z
+" clip-path="url(#p7daf66e536)" style="fill: #ffffff; stroke: #ced7d4; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 799.2 97.2 
+L 1087.2 97.2 
+Q 1101.6 97.2 1101.6 111.6 
+L 1101.6 134.64 
+Q 1101.6 149.04 1087.2 149.04 
+L 799.2 149.04 
+Q 784.8 149.04 784.8 134.64 
+L 784.8 111.6 
+Q 784.8 97.2 799.2 97.2 
+z
+" clip-path="url(#p7daf66e536)" style="fill: #e1eaf4"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 408.980039 213.84 
+Q 392.398907 213.84 375.817776 213.84 
+" clip-path="url(#p7daf66e536)" style="fill: none; stroke: #b95b27; stroke-width: 2.7; stroke-linecap: round"/>
+    <path d="M 400.980039 209.84 
+L 408.980039 213.84 
+L 400.980039 217.84 
+" clip-path="url(#p7daf66e536)" style="fill: none; stroke: #b95b27; stroke-width: 2.7; stroke-linecap: round"/>
+    <path d="M 383.817776 217.84 
+L 375.817776 213.84 
+L 383.817776 209.84 
+" clip-path="url(#p7daf66e536)" style="fill: none; stroke: #b95b27; stroke-width: 2.7; stroke-linecap: round"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 776.180039 213.84 
+Q 759.598907 213.84 743.017776 213.84 
+" clip-path="url(#p7daf66e536)" style="fill: none; stroke: #245e9b; stroke-width: 2.7; stroke-linecap: round"/>
+    <path d="M 768.180039 209.84 
+L 776.180039 213.84 
+L 768.180039 217.84 
+" clip-path="url(#p7daf66e536)" style="fill: none; stroke: #245e9b; stroke-width: 2.7; stroke-linecap: round"/>
+    <path d="M 751.017776 217.84 
+L 743.017776 213.84 
+L 751.017776 209.84 
+" clip-path="url(#p7daf66e536)" style="fill: none; stroke: #245e9b; stroke-width: 2.7; stroke-linecap: round"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 208.8 394.721631 
+Q 208.8 372.959657 208.8 354.216376 
+" clip-path="url(#p7daf66e536)" style="fill: none; stroke: #245e9b; stroke-width: 2.7; stroke-linecap: round"/>
+    <path d="M 204.8 362.216376 
+L 208.8 354.216376 
+L 212.8 362.216376 
+z
+" clip-path="url(#p7daf66e536)" style="fill: #245e9b; stroke: #245e9b; stroke-width: 2.7; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_1">
+    <path d="M 943.2 349.2 
+L 943.2 396.72 
+L 208.8 396.72 
+" clip-path="url(#p7daf66e536)" style="fill: none; stroke: #245e9b; stroke-width: 2.8; stroke-linecap: square"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 28.08px; font-family: 'Segoe UI'; text-anchor: start; fill: #152f3d" x="50.4" y="51.736781" transform="rotate(-0 50.4 51.736781)">A large download can span three tiers</text>
+   </g>
+   <g id="text_2">
+    <text style="font-weight: 700; font-size: 21.6px; font-family: 'Segoe UI'; text-anchor: start; fill: #087f79" x="68.4" y="130.27275" transform="rotate(-0 68.4 130.27275)">GPU / VRAM</text>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 700; font-size: 21.6px; font-family: 'Segoe UI'; text-anchor: start; fill: #b95b27" x="435.6" y="128.991938" transform="rotate(-0 435.6 128.991938)">System RAM</text>
+   </g>
+   <g id="text_4">
+    <text style="font-weight: 700; font-size: 21.6px; font-family: 'Segoe UI'; text-anchor: start; fill: #245e9b" x="802.8" y="130.706438" transform="rotate(-0 802.8 130.706438)">SSD / files</text>
+   </g>
+   <g id="text_5">
+    <text style="font-weight: 700; font-size: 19.44px; font-family: 'Segoe UI'; text-anchor: start; fill: #152f3d" x="68.4" y="188.513156" transform="rotate(-0 68.4 188.513156)">Frequently used experts</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 18px; font-family: 'Segoe UI'; fill: #152f3d" transform="translate(68.4 215.497881)">Attention + shared weights</text>
+    <text style="font-size: 18px; font-family: 'Segoe UI'; fill: #152f3d" transform="translate(68.4 242.004463)">KV cache</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 15.84px; font-family: 'Segoe UI'; text-anchor: start; fill: #087f79" x="68.4" y="310.041675" transform="rotate(-0 68.4 310.041675)">Expert cache adapts to use</text>
+   </g>
+   <g id="text_8">
+    <text style="font-weight: 700; font-size: 19.44px; font-family: 'Segoe UI'; text-anchor: start; fill: #152f3d" x="435.6" y="188.560238" transform="rotate(-0 435.6 188.560238)">Experts outside VRAM</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 18px; font-family: 'Segoe UI'; fill: #152f3d" transform="translate(435.6 215.497881)">Host memory / CPU work</text>
+    <text style="font-size: 18px; font-family: 'Segoe UI'; fill: #152f3d" transform="translate(435.6 240.135557)">for supported paths</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 15.84px; font-family: 'Segoe UI'; text-anchor: start; fill: #b95b27" x="435.6" y="309.9996" transform="rotate(-0 435.6 309.9996)">RAM availability matters</text>
+   </g>
+   <g id="text_11">
+    <text style="font-weight: 700; font-size: 19.44px; font-family: 'Segoe UI'; text-anchor: start; fill: #152f3d" x="802.8" y="188.513156" transform="rotate(-0 802.8 188.513156)">N-gram table (PLE)</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 18px; font-family: 'Segoe UI'; fill: #152f3d" transform="translate(802.8 216.265693)">Read required rows</text>
+    <text style="font-size: 18px; font-family: 'Segoe UI'; fill: #152f3d" transform="translate(802.8 242.724463)">as the model runs</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 15.84px; font-family: 'Segoe UI'; fill: #245e9b" transform="translate(802.8 284.86421)">File-backed experts too,</text>
+    <text style="font-size: 15.84px; font-family: 'Segoe UI'; fill: #245e9b" transform="translate(802.8 308.232077)">when RAM is insufficient</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 16.56px; font-family: 'Segoe UI'; text-anchor: middle; fill: #245e9b" x="597.6" y="432.669375" transform="rotate(-0 597.6 432.669375)">On-demand n-gram rows from SSD</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p7daf66e536">
+   <rect x="0" y="0" width="1152" height="464.4"/>
+  </clipPath>
+ </defs>
+</svg>
