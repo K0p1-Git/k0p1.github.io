@@ -4,129 +4,37 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Adding Interaction: Examples, Code, Notes</title>
+<script src="theme.js"></script>
+  <link rel="stylesheet" href="style.css">
   <style>
-    :root {
-      --ink: #172033;
-      --muted: #5d6980;
-      --paper: #fbfcff;
-      --panel: #ffffff;
-      --line: #d9e0ec;
-      --accent: #ea580c;
-      --accent-dark: #9a3412;
-      --soft: #fff7ed;
-      --code-bg: #111827;
-      --code-ink: #edf2ff;
-      --console-bg: #0b1020;
-      --console-ink: #8ef0b2;
-      --good: #13795b;
-      --warn: #9a5b00;
-      --shadow: 0 10px 30px rgba(23, 32, 51, 0.08);
-    }
-
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      font-family: Arial, Helvetica, sans-serif;
-      color: var(--ink);
-      background: var(--paper);
-      line-height: 1.5;
-    }
-
-    header{background:#7c2d12;
-      color: white;
-      padding: 32px 20px 28px;
-    }
-    .wrap { max-width: 1120px; margin: 0 auto; }
-    .hero {
-      display: grid;
-      grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.65fr);
-      gap: 24px;
-      align-items: center;
-    }
-    h1, h2, h3 { line-height: 1.15; }
-    h1 { margin: 0 0 12px; font-size: clamp(2rem, 4vw, 3.35rem); }
-    header p { margin: 0; max-width: 780px; color: #eee7ff; font-size: 1.08rem; }
-    header .credit {
-      margin: 0 0 12px;
-      font-size: 0.98rem;
-      color: white;
-      font-weight: 700;
-    }
-    header .credit a { color: white; }
-    .hero-box {
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      border-radius: 8px;
-      padding: 16px;
-    }
-    .hero-box strong { display: block; margin-bottom: 8px; color: white; }
-    .hero-box ul { margin: 0; padding-left: 20px; color: #f4efff; }
-
-    nav {
-      position: sticky;
-      top: 0;
-      z-index: 10;
-      background: rgba(251, 252, 255, 0.96);
-      border-bottom: 1px solid var(--line);
-      backdrop-filter: blur(8px);
-    }
-    .nav-inner {
-      display: flex;
-      gap: 12px;
-      padding: 12px 20px;
-      overflow-x: auto;
-    }
-    .nav-inner a {
-      flex: 0 0 auto;
-      color: var(--accent-dark);
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 0.9rem;
-      padding: 8px 10px;
-      border-radius: 8px;
-    }
-    .nav-inner a:hover, .nav-inner a:focus { background: var(--soft); outline: none; }
-
-    main { padding: 26px 20px 56px; }
-    .intro {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
-      margin-bottom: 26px;
-    }
-    .intro-item, .lesson, .slide-stage, .coverage {
+.intro-item, .lesson, .slide-stage, .coverage{
       background: var(--panel);
       border: 1px solid var(--line);
       border-radius: 8px;
       box-shadow: var(--shadow);
     }
-    .intro-item { padding: 16px; }
-    .intro-item h2 { margin: 0 0 8px; font-size: 1.25rem; }
-    .intro-item p { margin: 0; color: var(--muted); }
-
-    .slide-stage {
+.slide-stage{
       margin-bottom: 26px;
       overflow: hidden;
     }
-    .stage-header {
+.stage-header{
       padding: 18px;
       border-bottom: 1px solid var(--line);
       background: #faf7ff;
     }
-    .stage-header h2 { margin: 0 0 6px; }
-    .stage-header p { margin: 0; color: var(--muted); }
-    .stage-body {
+.stage-header h2{ margin: 0 0 6px; }
+.stage-header p{ margin: 0; color: var(--muted); }
+.stage-body{
       display: grid;
       grid-template-columns: minmax(260px, 0.4fr) minmax(0, 1fr);
       gap: 0;
     }
-    .slide-list {
+.slide-list{
       border-right: 1px solid var(--line);
       padding: 14px;
       background: #fbfaff;
     }
-    .slide-list button {
+.slide-list button{
       width: 100%;
       text-align: left;
       margin-bottom: 8px;
@@ -138,12 +46,12 @@
       cursor: pointer;
       font-weight: 700;
     }
-    .slide-list button.active {
+.slide-list button.active{
       border-color: var(--accent);
       color: var(--accent-dark);
       background: var(--soft);
     }
-    .mini-slide {
+.mini-slide{
       min-height: 360px;
       padding: 26px;
       display: grid;
@@ -151,102 +59,14 @@
       gap: 14px;
       background: linear-gradient(135deg, #ffffff, #faf7ff);
     }
-    .mini-slide h3 { margin: 0; font-size: clamp(1.6rem, 3vw, 2.4rem); color: var(--accent-dark); }
-    .mini-slide p { margin: 0; color: var(--muted); font-size: 1.08rem; }
-    .mini-slide pre { max-width: 820px; }
-
-    .lesson {
-      margin: 18px 0;
-      overflow: hidden;
-    }
-    .lesson-title {
-      display: flex;
-      gap: 12px;
-      align-items: start;
-      padding: 18px 18px 14px;
-      border-bottom: 1px solid var(--line);
-      background: #faf7ff;
-    }
-    .number {
-      width: 34px;
-      height: 34px;
-      display: grid;
-      place-items: center;
-      flex: 0 0 auto;
-      border-radius: 8px;
-      background: var(--accent);
-      color: white;
-      font-weight: 800;
-    }
-    .lesson-title h2 { margin: 0 0 4px; font-size: 1.38rem; }
-    .lesson-title p { margin: 0; color: var(--muted); }
-    .lesson-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(240px, 0.8fr);
-    }
-    .pane {
-      min-width: 0;
-      padding: 18px;
-      border-right: 1px solid var(--line);
-    }
-    .pane:last-child { border-right: 0; }
-    .pane h3 {
-      margin: 0 0 10px;
-      font-size: 0.95rem;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      color: var(--accent-dark);
-    }
-    .example-box {
-      border: 1px dashed #c6b6ec;
-      border-radius: 8px;
-      padding: 14px;
-      background: #ffffff;
-      min-height: 98px;
-      overflow-wrap: anywhere;
-    }
-    pre {
-      margin: 0;
-      white-space: pre-wrap;
-      overflow-wrap: anywhere;
-      background: var(--code-bg);
-      color: var(--code-ink);
-      padding: 14px;
-      border-radius: 8px;
-      font-size: 0.93rem;
-      line-height: 1.45;
-    }
-    code { font-family: Consolas, "Courier New", monospace; }
-    .notes { margin: 0; padding-left: 18px; color: var(--muted); }
-    .notes li { margin-bottom: 8px; }
-    .copy-row { display: flex; justify-content: space-between; gap: 10px; align-items: center; margin-bottom: 8px; }
-    .copy-button {
-      border: 1px solid var(--line);
-      background: white;
-      color: var(--accent-dark);
-      border-radius: 8px;
-      padding: 6px 9px;
-      cursor: pointer;
-      font-weight: 700;
-    }
-    .copy-button:hover { background: var(--soft); }
-
-    .demo-button {
-      padding: 10px 14px;
-      margin: 6px 6px 6px 0;
-      border: 0;
-      border-radius: 8px;
-      background: var(--accent);
-      color: white;
-      font-weight: 800;
-      cursor: pointer;
-    }
-    .demo-button:hover { background: var(--accent-dark); }
-    .secondary { background: #4b5563; }
-    .secondary:hover { background: #374151; }
-    .danger { background: #b91c1c; }
-    .danger:hover { background: #991b1b; }
-    .console {
+.mini-slide h3{ margin: 0; font-size: clamp(1.6rem, 3vw, 2.4rem); color: var(--accent-dark); }
+.mini-slide p{ margin: 0; color: var(--muted); font-size: 1.08rem; }
+.mini-slide pre{ max-width: 820px; }
+.secondary{ background: #4b5563; }
+.secondary:hover{ background: #374151; }
+.danger{ background: #b91c1c; }
+.danger:hover{ background: #991b1b; }
+.console{
       background: var(--console-bg);
       color: var(--console-ink);
       border-radius: 8px;
@@ -256,39 +76,22 @@
       border: 1px solid #29324a;
       margin-top: 10px;
     }
-    .console-line { display: block; color: #d7e0ff; }
-    .console-line::before { content: "> "; color: #8ef0b2; }
-    .sandbox {
+.console-line{ display: block; color: #d7e0ff; }
+.console-line::before{ content: "> "; color: #8ef0b2; }
+.sandbox{
       border: 2px solid #c6b6ec;
       border-radius: 8px;
       padding: 12px;
       background: #fbfaff;
       min-height: 92px;
     }
-    .target-card {
+.target-card{
       padding: 12px;
       border-radius: 8px;
       border: 1px solid var(--line);
       background: #fff;
     }
-    input {
-      width: 100%;
-      padding: 10px;
-      border: 1px solid #a99bd0;
-      border-radius: 8px;
-      font-size: 1rem;
-      margin: 8px 0;
-    }
-    label { display: block; font-weight: 700; color: var(--accent-dark); margin-top: 8px; }
-    details {
-      margin-top: 12px;
-      background: #fbfaff;
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      padding: 10px 12px;
-    }
-    summary { cursor: pointer; font-weight: 800; color: var(--accent-dark); }
-    .pill {
+.pill{
       display: inline-block;
       padding: 4px 8px;
       border-radius: 999px;
@@ -298,37 +101,18 @@
       font-size: 0.88rem;
       margin: 2px;
     }
-    .coverage {
-      margin-top: 28px;
-      padding: 18px;
-    }
-    .coverage h2 { margin: 0 0 10px; }
-    .coverage-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-    }
-    .coverage-item {
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      padding: 12px;
-      background: #fff;
-    }
-    .coverage-item strong { color: var(--accent-dark); }
-    footer { margin-top: 28px; color: var(--muted); text-align: center; }
-
-    @media (max-width: 900px) {
-      .hero, .intro, .stage-body, .lesson-grid, .coverage-grid { grid-template-columns: 1fr; }
-      .slide-list, .pane { border-right: 0; border-bottom: 1px solid var(--line); }
-      .pane:last-child { border-bottom: 0; }
-    }
+@media (max-width: 900px){.hero, .intro, .stage-body, .lesson-grid, .coverage-grid{ grid-template-columns: 1fr; }
+.slide-list, .pane{ border-right: 0; border-bottom: 1px solid var(--line); }}
   </style>
+  <link rel="stylesheet" href="lessons.css">
 </head>
-<body>
-  <header>
+<body class="lesson-page dev-lesson adding-interaction">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header wide"><a class="site-name" href="index.html">K0P1</a><nav class="site-nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="learn-index.html">Learn</a><a href="blog.html">Blog</a><a href="about.html">About</a></nav><button class="theme-toggle" type="button" aria-label="Switch to light mode" title="Switch to light mode" hidden></button></header>
+  <header class="lesson-hero">
     <div class="wrap hero">
       <div>
-        <h1>Adding Interaction</h1>
+        <p class="eyebrow">Web development / Lesson 04</p><h1>Adding Interaction</h1>
         <p class="credit">Lesson material made by Jason. Can be found on <a href="https://github.com/K0p1-Git" target="_blank" rel="noopener">GitHub</a>.</p>
         <p>A beginner lesson companion for combining HTML and JavaScript, using alerts, changing the DOM, targeting IDs, and reacting to clicks and typing.</p>
       </div>
@@ -343,7 +127,7 @@
     </div>
   </header>
 
-  <nav aria-label="Lesson sections">
+  <nav class="section-nav" aria-label="Lesson sections">
     <div class="wrap nav-inner">
       <a href="#interactive-slides">Slides</a>
       <a href="#script-tag">Script</a>
@@ -357,12 +141,12 @@
       <a href="#events">Events</a>
       <a href="#click">Click</a>
       <a href="#input">Input</a>
-      <a href="#mirror">Mirror</a>
+      <a href="#mirror-section">Mirror</a>
       <a href="#coverage">Coverage</a>
     </div>
   </nav>
 
-  <main class="wrap">
+  <main class="wrap" id="main-content">
     <section class="intro" aria-label="Recap">
       <div class="intro-item">
         <h2>JavaScript Adds Functionality</h2>
@@ -407,7 +191,7 @@
         </div>
         <div class="pane">
           <div class="copy-row"><h3>Code</h3><button class="copy-button" type="button">Copy</button></div>
-          <pre><code>&lt;p id="my-text"&gt;Click me!&lt;/p&gt;
+          <pre tabindex="0" aria-label="Code sample"><code>&lt;p id="my-text"&gt;Click me!&lt;/p&gt;
 
 &lt;script&gt;
   document.getElementById("my-text").onclick = () =&gt; {
@@ -444,7 +228,7 @@
         </div>
         <div class="pane">
           <div class="copy-row"><h3>Code</h3><button class="copy-button" type="button">Copy</button></div>
-          <pre><code>&lt;p onclick="alert('You clicked me!')"&gt;
+          <pre tabindex="0" aria-label="Code sample"><code>&lt;p onclick="alert('You clicked me!')"&gt;
   Click me!
 &lt;/p&gt;</code></pre>
         </div>
@@ -471,14 +255,14 @@
         <div class="pane">
           <h3>Example</h3>
           <div class="example-box">
-            <button class="demo-button" id="hello-alert" type="button">Hello Alert</button>
-            <button class="demo-button danger" id="breach-alert" type="button">Fake Breach Alert</button>
+            <div class="button-row"><button class="demo-button" id="hello-alert" type="button">Hello Alert</button>
+            <button class="demo-button danger" id="breach-alert" type="button">Fake Breach Alert</button></div>
             <div class="console" id="alert-console">Click a button to see what alert code can do.</div>
           </div>
         </div>
         <div class="pane">
           <div class="copy-row"><h3>Code</h3><button class="copy-button" type="button">Copy</button></div>
-          <pre><code>alert("Your password has been compromised!")
+          <pre tabindex="0" aria-label="Code sample"><code>alert("Your password has been compromised!")
 
 // Another example:
 alert("Button clicked!")</code></pre>
@@ -518,7 +302,7 @@ alert("Button clicked!")</code></pre>
         </div>
         <div class="pane">
           <div class="copy-row"><h3>Code</h3><button class="copy-button" type="button">Copy</button></div>
-          <pre><code>document.body
+          <pre tabindex="0" aria-label="Code sample"><code>document.body
 
 // document means the HTML document
 // body means the &lt;body&gt; element inside it</code></pre>
@@ -550,13 +334,13 @@ alert("Button clicked!")</code></pre>
               <h3>Demo Body</h3>
               <p>This box acts like a safe mini body.</p>
             </div>
-            <button class="demo-button" id="hijack-box" type="button">Change Mini Body</button>
-            <button class="demo-button secondary" id="reset-box" type="button">Reset Mini Body</button>
+            <div class="button-row"><button class="demo-button" id="hijack-box" type="button">Change Mini Body</button>
+            <button class="demo-button secondary" id="reset-box" type="button">Reset Mini Body</button></div>
           </div>
         </div>
         <div class="pane">
           <div class="copy-row"><h3>Code</h3><button class="copy-button" type="button">Copy</button></div>
-          <pre><code>document.body.innerHTML = "&lt;h1&gt;This body has been hijacked!&lt;/h1&gt;"</code></pre>
+          <pre tabindex="0" aria-label="Code sample"><code>document.body.innerHTML = "&lt;h1&gt;This body has been hijacked!&lt;/h1&gt;"</code></pre>
         </div>
         <div class="pane">
           <h3>Notes</h3>
@@ -587,7 +371,7 @@ alert("Button clicked!")</code></pre>
         </div>
         <div class="pane">
           <div class="copy-row"><h3>Code</h3><button class="copy-button" type="button">Copy</button></div>
-          <pre><code>&lt;p id="my-special-paragraph"&gt;&lt;/p&gt;</code></pre>
+          <pre tabindex="0" aria-label="Code sample"><code>&lt;p id="my-special-paragraph"&gt;&lt;/p&gt;</code></pre>
         </div>
         <div class="pane">
           <h3>Notes</h3>
@@ -619,7 +403,7 @@ alert("Button clicked!")</code></pre>
         </div>
         <div class="pane">
           <div class="copy-row"><h3>Code</h3><button class="copy-button" type="button">Copy</button></div>
-          <pre><code>var myParagraph = document.getElementById("my-special-paragraph")
+          <pre tabindex="0" aria-label="Code sample"><code>var myParagraph = document.getElementById("my-special-paragraph")
 
 console.log(myParagraph.innerHTML)</code></pre>
         </div>
@@ -647,13 +431,13 @@ console.log(myParagraph.innerHTML)</code></pre>
           <h3>Example</h3>
           <div class="example-box">
             <h3 id="wiki-heading">Paragraph on Wiki</h3>
-            <button class="demo-button" id="change-text" type="button">Change Text</button>
-            <button class="demo-button" id="make-link" type="button">Turn Into Link</button>
+            <div class="button-row"><button class="demo-button" id="change-text" type="button">Change Text</button>
+            <button class="demo-button" id="make-link" type="button">Turn Into Link</button></div>
           </div>
         </div>
         <div class="pane">
           <div class="copy-row"><h3>Code</h3><button class="copy-button" type="button">Copy</button></div>
-          <pre><code>&lt;h1 id="my-special-paragraph"&gt;Paragraph on Wiki&lt;/h1&gt;
+          <pre tabindex="0" aria-label="Code sample"><code>&lt;h1 id="my-special-paragraph"&gt;Paragraph on Wiki&lt;/h1&gt;
 
 &lt;script&gt;
   var myParagraph = document.getElementById("my-special-paragraph")
@@ -699,7 +483,7 @@ console.log(myParagraph.innerHTML)</code></pre>
         </div>
         <div class="pane">
           <div class="copy-row"><h3>Code</h3><button class="copy-button" type="button">Copy</button></div>
-          <pre><code>element.onclick = () =&gt; {
+          <pre tabindex="0" aria-label="Code sample"><code>element.onclick = () =&gt; {
   /* code */
 }</code></pre>
         </div>
@@ -732,7 +516,7 @@ console.log(myParagraph.innerHTML)</code></pre>
         </div>
         <div class="pane">
           <div class="copy-row"><h3>Code</h3><button class="copy-button" type="button">Copy</button></div>
-          <pre><code>&lt;button id="my-button"&gt;Click Me!&lt;/button&gt;
+          <pre tabindex="0" aria-label="Code sample"><code>&lt;button id="my-button"&gt;Click Me!&lt;/button&gt;
 
 &lt;script&gt;
   document.getElementById("my-button").onclick = () =&gt; {
@@ -771,7 +555,7 @@ console.log(myParagraph.innerHTML)</code></pre>
         </div>
         <div class="pane">
           <div class="copy-row"><h3>Code</h3><button class="copy-button" type="button">Copy</button></div>
-          <pre><code>&lt;p id="coloring"&gt;What is your favorite color today?&lt;/p&gt;
+          <pre tabindex="0" aria-label="Code sample"><code>&lt;p id="coloring"&gt;What is your favorite color today?&lt;/p&gt;
 &lt;input type="text" placeholder="Your favorite color" id="my-input"&gt;
 &lt;button id="submit"&gt;Change&lt;/button&gt;
 
@@ -793,7 +577,7 @@ console.log(myParagraph.innerHTML)</code></pre>
       </div>
     </section>
 
-    <section class="lesson" id="mirror">
+    <section class="lesson" id="mirror-section">
       <div class="lesson-title">
         <span class="number">12</span>
         <div>
@@ -812,7 +596,7 @@ console.log(myParagraph.innerHTML)</code></pre>
         </div>
         <div class="pane">
           <div class="copy-row"><h3>Code</h3><button class="copy-button" type="button">Copy</button></div>
-          <pre><code>&lt;p id="mirror"&gt;&lt;/p&gt;
+          <pre tabindex="0" aria-label="Code sample"><code>&lt;p id="mirror"&gt;&lt;/p&gt;
 &lt;input type="text" id="mirror-input"&gt;
 
 &lt;script&gt;
@@ -862,7 +646,7 @@ console.log(myParagraph.innerHTML)</code></pre>
       {
         title: "The script Tag",
         text: "The script tag runs JavaScript inside an HTML file.",
-        code: '<script>\\n  console.log("JavaScript is running!")\\n<\\/script>'
+        code: '<script>\n  console.log("JavaScript is running!")\n<\\/script>'
       },
       {
         title: "DOM",
@@ -882,7 +666,7 @@ console.log(myParagraph.innerHTML)</code></pre>
       {
         title: "React To Events",
         text: "Events are things that happen to HTML elements, such as clicks or typing.",
-        code: 'element.onclick = () => {\\n  alert("Button clicked!")\\n}'
+        code: 'element.onclick = () => {\n  alert("Button clicked!")\n}'
       },
       {
         title: "Input Values",
@@ -999,6 +783,7 @@ console.log(myParagraph.innerHTML)</code></pre>
 
     console.log("Adding Interaction lesson page is running.");
   </script>
+<nav class="lesson-pagination wrap" aria-label="Lesson navigation"><a href="js-basics.html">← JavaScript Basics</a><a href="types-and-operators.html">Types & Operators →</a></nav>
+<footer class="site-footer wide"><span>K0P1</span><a href="https://github.com/K0p1-Git">GitHub ↗</a></footer>
 </body>
 </html>
-

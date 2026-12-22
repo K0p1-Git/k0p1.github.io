@@ -4,180 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Inline Styles: Examples, Code, Notes</title>
+<script src="theme.js"></script>
+  <link rel="stylesheet" href="style.css">
   <style>
-    :root {
-      --ink: #172033;
-      --muted: #5d6980;
-      --paper: #fbfcff;
-      --panel: #ffffff;
-      --line: #d9e0ec;
-      --accent: #0f766e;
-      --accent-dark: #0b554f;
-      --soft: #e9fbf8;
-      --code-bg: #111827;
-      --code-ink: #edf2ff;
-      --shadow: 0 10px 30px rgba(23, 32, 51, 0.08);
-    }
-
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      font-family: Arial, Helvetica, sans-serif;
-      color: var(--ink);
-      background: var(--paper);
-      line-height: 1.5;
-    }
-    header{background:#064e49;
-      color: white;
-      padding: 32px 20px 28px;
-    }
-    .wrap { max-width: 1120px; margin: 0 auto; }
-    .hero {
-      display: grid;
-      grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.65fr);
-      gap: 24px;
-      align-items: center;
-    }
-    h1, h2, h3 { line-height: 1.15; }
-    h1 { margin: 0 0 12px; font-size: clamp(2rem, 4vw, 3.35rem); }
-    header p { margin: 0; max-width: 760px; color: #dcfffa; font-size: 1.08rem; }
-    header .credit {
-      margin: 0 0 12px;
-      font-size: 0.98rem;
-      color: #ffffff;
-      font-weight: 700;
-    }
-    header .credit a { color: #ffffff; }
-    .hero-box {
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      border-radius: 8px;
-      padding: 16px;
-    }
-    .hero-box strong { display: block; margin-bottom: 8px; color: white; }
-    .hero-box ul { margin: 0; padding-left: 20px; color: #effffb; }
-
-    nav {
-      position: sticky;
-      top: 0;
-      z-index: 10;
-      background: rgba(251, 252, 255, 0.96);
-      border-bottom: 1px solid var(--line);
-      backdrop-filter: blur(8px);
-    }
-    .nav-inner {
-      display: flex;
-      gap: 12px;
-      padding: 12px 20px;
-      overflow-x: auto;
-    }
-    .nav-inner a {
-      flex: 0 0 auto;
-      color: var(--accent-dark);
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 0.9rem;
-      padding: 8px 10px;
-      border-radius: 8px;
-    }
-    .nav-inner a:hover, .nav-inner a:focus { background: var(--soft); outline: none; }
-    main { padding: 26px 20px 56px; }
-
-    .intro {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
-      margin-bottom: 26px;
-    }
-    .intro-item, .lesson, .playground {
-      background: var(--panel);
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      box-shadow: var(--shadow);
-    }
-    .intro-item { padding: 16px; }
-    .intro-item h2 { margin: 0 0 8px; font-size: 1.25rem; }
-    .intro-item p { margin: 0; color: var(--muted); }
-
-    .lesson {
-      margin: 18px 0;
-      overflow: hidden;
-    }
-    .lesson-title {
-      display: flex;
-      gap: 12px;
-      align-items: start;
-      padding: 18px 18px 14px;
-      border-bottom: 1px solid var(--line);
-      background: #f5fffd;
-    }
-    .number {
-      width: 34px;
-      height: 34px;
-      display: grid;
-      place-items: center;
-      flex: 0 0 auto;
-      border-radius: 8px;
-      background: var(--accent);
-      color: white;
-      font-weight: 800;
-    }
-    .lesson-title h2 { margin: 0 0 4px; font-size: 1.38rem; }
-    .lesson-title p { margin: 0; color: var(--muted); }
-
-    .lesson-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(240px, 0.8fr);
-    }
-    .pane {
-      min-width: 0;
-      padding: 18px;
-      border-right: 1px solid var(--line);
-    }
-    .pane:last-child { border-right: 0; }
-    .pane h3 {
-      margin: 0 0 10px;
-      font-size: 0.95rem;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      color: var(--accent-dark);
-    }
-    .example-box {
-      border: 1px dashed #9fcfca;
-      border-radius: 8px;
-      padding: 14px;
-      background: #ffffff;
-      min-height: 98px;
-      overflow-wrap: anywhere;
-    }
-    pre {
-      margin: 0;
-      white-space: pre-wrap;
-      overflow-wrap: anywhere;
-      background: var(--code-bg);
-      color: var(--code-ink);
-      padding: 14px;
-      border-radius: 8px;
-      font-size: 0.93rem;
-      line-height: 1.45;
-    }
-    code { font-family: Consolas, "Courier New", monospace; }
-    .notes { margin: 0; padding-left: 18px; color: var(--muted); }
-    .notes li { margin-bottom: 8px; }
-    .copy-row { display: flex; justify-content: space-between; gap: 10px; align-items: center; margin-bottom: 8px; }
-    .copy-button {
-      border: 1px solid var(--line);
-      background: white;
-      color: var(--accent-dark);
-      border-radius: 8px;
-      padding: 6px 9px;
-      cursor: pointer;
-      font-weight: 700;
-    }
-    .copy-button:hover { background: var(--soft); }
-
-    .pixel-demo {
+.pixel-demo{
       display: grid;
       place-items: center;
       width: 300px;
@@ -193,7 +23,7 @@
       background-size: 20px 20px, 20px 20px, auto;
       border: 1px solid #9fcfca;
     }
-    .sized-box {
+.sized-box{
       display: grid;
       place-items: center;
       background: #b7f4eb;
@@ -202,52 +32,34 @@
       color: var(--accent-dark);
       font-weight: 800;
     }
-    .font-list {
+.font-list{
       display: grid;
       gap: 6px;
       margin: 0;
       padding: 0;
       list-style: none;
     }
-
-    .playground {
-      margin-top: 28px;
-      overflow: hidden;
-    }
-    .playground-header {
-      padding: 18px;
-      border-bottom: 1px solid var(--line);
-      background: #f5fffd;
-    }
-    .playground-header h2 { margin: 0 0 6px; }
-    .playground-header p { margin: 0; color: var(--muted); }
-    .playground-body {
-      display: grid;
-      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
-      gap: 18px;
-      padding: 18px;
-    }
-    .style-lab {
+.style-lab{
       border: 2px solid #4f8c85;
       border-radius: 8px;
       padding: 16px;
       background: #f2fffc;
     }
-    .controls {
+.controls{
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 10px;
       margin-top: 12px;
     }
-    .controls label { display: grid; gap: 5px; font-weight: 700; color: var(--accent-dark); }
-    .controls input, .controls select {
+.controls label{ display: grid; gap: 5px; font-weight: 700; color: var(--accent-dark); }
+.controls input, .controls select{
       min-width: 0;
       padding: 8px;
       border: 1px solid #9fcfca;
       border-radius: 8px;
       font-size: 1rem;
     }
-    #preview-text {
+#preview-text{
       margin: 0;
       padding: 14px;
       border-radius: 8px;
@@ -256,21 +68,17 @@
       font-size: 32px;
       font-weight: bold;
     }
-    footer { margin-top: 28px; color: var(--muted); text-align: center; }
-
-    @media (max-width: 900px) {
-      .hero, .intro, .lesson-grid, .playground-body { grid-template-columns: 1fr; }
-      .pane { border-right: 0; border-bottom: 1px solid var(--line); }
-      .pane:last-child { border-bottom: 0; }
-      .controls { grid-template-columns: 1fr; }
-    }
+@media (max-width: 900px){.controls{ grid-template-columns: 1fr; }}
   </style>
+  <link rel="stylesheet" href="lessons.css">
 </head>
-<body>
-  <header>
+<body class="lesson-page dev-lesson inline-styles">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header wide"><a class="site-name" href="index.html">K0P1</a><nav class="site-nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="learn-index.html">Learn</a><a href="blog.html">Blog</a><a href="about.html">About</a></nav><button class="theme-toggle" type="button" aria-label="Switch to light mode" title="Switch to light mode" hidden></button></header>
+  <header class="lesson-hero">
     <div class="wrap hero">
       <div>
-        <h1>Inline Styles</h1>
+        <p class="eyebrow">Web development / Lesson 02</p><h1>Inline Styles</h1>
         <p class="credit">Lesson material made by Jason. Can be found on <a href="https://github.com/K0p1-Git" target="_blank" rel="noopener">GitHub</a>.</p>
         <p>A beginner lesson companion for adding style directly to HTML elements with the <code>style</code> attribute.</p>
       </div>
@@ -285,7 +93,7 @@
     </div>
   </header>
 
-  <nav aria-label="Lesson sections">
+  <nav class="section-nav" aria-label="Lesson sections">
     <div class="wrap nav-inner">
       <a href="#inline">Inline</a>
       <a href="#multiple">Multiple</a>
@@ -300,7 +108,7 @@
     </div>
   </nav>
 
-  <main class="wrap">
+  <main class="wrap" id="main-content">
     <section class="intro" aria-label="Web building recap">
       <div class="intro-item">
         <h2>HTML = Content</h2>
@@ -333,7 +141,7 @@
         </div>
         <div class="pane">
           <div class="copy-row"><h3>Code</h3><button class="copy-button" type="button">Copy</button></div>
-          <pre><code>&lt;p style="color: red;"&gt;Red text!&lt;/p&gt;</code></pre>
+          <pre tabindex="0" aria-label="Code sample"><code>&lt;p style="color: red;"&gt;Red text!&lt;/p&gt;</code></pre>
         </div>
         <div class="pane">
           <h3>Notes</h3>
@@ -363,7 +171,7 @@
         </div>
         <div class="pane">
           <div class="copy-row"><h3>Code</h3><button class="copy-button" type="button">Copy</button></div>
-          <pre><code>&lt;p style="color: red; background-color: black;"&gt;
+          <pre tabindex="0" aria-label="Code sample"><code>&lt;p style="color: red; background-color: black;"&gt;
   Red text with a black background!
 &lt;/p&gt;</code></pre>
         </div>
@@ -396,7 +204,7 @@
         </div>
         <div class="pane">
           <div class="copy-row"><h3>Code</h3><button class="copy-button" type="button">Copy</button></div>
-          <pre><code>&lt;p style="color: white; background-color: royalblue;"&gt;
+          <pre tabindex="0" aria-label="Code sample"><code>&lt;p style="color: white; background-color: royalblue;"&gt;
   Hello!
 &lt;/p&gt;</code></pre>
         </div>
@@ -434,7 +242,7 @@
         </div>
         <div class="pane">
           <div class="copy-row"><h3>Code</h3><button class="copy-button" type="button">Copy</button></div>
-          <pre><code>&lt;p style="font-family: Impact;"&gt;
+          <pre tabindex="0" aria-label="Code sample"><code>&lt;p style="font-family: Impact;"&gt;
   Impact
 &lt;/p&gt;</code></pre>
         </div>
@@ -468,7 +276,7 @@
         </div>
         <div class="pane">
           <div class="copy-row"><h3>Code</h3><button class="copy-button" type="button">Copy</button></div>
-          <pre><code>&lt;p style="font-size: 72px;"&gt;
+          <pre tabindex="0" aria-label="Code sample"><code>&lt;p style="font-size: 72px;"&gt;
   Really big text
 &lt;/p&gt;</code></pre>
         </div>
@@ -502,7 +310,7 @@
         </div>
         <div class="pane">
           <div class="copy-row"><h3>Code</h3><button class="copy-button" type="button">Copy</button></div>
-          <pre><code>&lt;p style="font-weight: bold;"&gt;
+          <pre tabindex="0" aria-label="Code sample"><code>&lt;p style="font-weight: bold;"&gt;
   Bold Text
 &lt;/p&gt;</code></pre>
         </div>
@@ -535,7 +343,7 @@
         </div>
         <div class="pane">
           <div class="copy-row"><h3>Code</h3><button class="copy-button" type="button">Copy</button></div>
-          <pre><code>&lt;p style="font-style: italic;"&gt;
+          <pre tabindex="0" aria-label="Code sample"><code>&lt;p style="font-style: italic;"&gt;
   Italic Text
 &lt;/p&gt;</code></pre>
         </div>
@@ -569,7 +377,7 @@
         </div>
         <div class="pane">
           <div class="copy-row"><h3>Code</h3><button class="copy-button" type="button">Copy</button></div>
-          <pre><code>&lt;p style="text-decoration: overline red wavy;"&gt;
+          <pre tabindex="0" aria-label="Code sample"><code>&lt;p style="text-decoration: overline red wavy;"&gt;
   Overlined text
 &lt;/p&gt;</code></pre>
         </div>
@@ -603,7 +411,7 @@
         </div>
         <div class="pane">
           <div class="copy-row"><h3>Code</h3><button class="copy-button" type="button">Copy</button></div>
-          <pre><code>&lt;img src="pixels.jpg" style="width: 300px; height: 200px;"&gt;
+          <pre tabindex="0" aria-label="Code sample"><code>&lt;img src="pixels.jpg" style="width: 300px; height: 200px;"&gt;
 
 &lt;img src="pixels.jpg" style="width: 150px; height: 100px;"&gt;</code></pre>
         </div>
@@ -657,7 +465,7 @@
         </div>
         <div>
           <div class="copy-row"><h3>Code</h3><button class="copy-button" type="button">Copy</button></div>
-          <pre><code id="live-code">&lt;p style="color: red; background-color: pink; font-size: 32px; font-weight: bold;"&gt;
+          <pre tabindex="0" aria-label="Code sample"><code id="live-code">&lt;p style="color: red; background-color: pink; font-size: 32px; font-weight: bold;"&gt;
   Styled text!
 &lt;/p&gt;</code></pre>
           <ul class="notes">
@@ -703,13 +511,14 @@
       preview.style.backgroundColor = bgColor.value;
       preview.style.fontSize = fontSize.value + "px";
       preview.style.fontWeight = weight.value;
-      liveCode.innerText = '<p style="color: ' + textColor.value + '; background-color: ' + bgColor.value + '; font-size: ' + fontSize.value + 'px; font-weight: ' + weight.value + ';">\\n  Styled text!\\n</p>';
+      liveCode.innerText = '<p style="color: ' + textColor.value + '; background-color: ' + bgColor.value + '; font-size: ' + fontSize.value + 'px; font-weight: ' + weight.value + ';">\n  Styled text!\n</p>';
     }
 
     [textColor, bgColor, fontSize, weight].forEach(function (control) {
       control.addEventListener("input", updatePreview);
     });
   </script>
+<nav class="lesson-pagination wrap" aria-label="Lesson navigation"><a href="html-basics.html">← HTML Basics</a><a href="js-basics.html">JavaScript Basics →</a></nav>
+<footer class="site-footer wide"><span>K0P1</span><a href="https://github.com/K0p1-Git">GitHub ↗</a></footer>
 </body>
 </html>
-

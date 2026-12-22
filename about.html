@@ -1,38 +1,32 @@
-<!-- about.html -->
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Jason, also known as K0P1. Coffee, security research, and CTF.">
   <title>About | K0P1</title>
+  <script src="theme.js"></script>
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
-  <div class="header">
-    <div class="motd">Welcome to <span style="color:lime">K0P1.com</span></div>
-    <div class="top-links">
-      <a href="index.html">/home</a>
-      <a href="#" onclick="showPopup()">/post</a>
-      <a href="about.html">/about</a>
-    </div>
-  </div>
-
-  <div class="about">
-    <img src="./image/kopi.png" alt="K0P1 profile pic" class="about-img">
-    <p class="about-text">Coffee, security research, and CTF.</p>
-    <p class="about-links">
-      <a href="https://www.linkedin.com/in/jasonkkf/" target="_blank">LinkedIn</a>
-      &nbsp;|&nbsp;
-      <a href="https://github.com/k0p1-git" target="_blank">GitHub</a>
-    </p>
-  </div>
-
-  <div class="popup" id="popup" style="display: none;">
-    <div class="close" onclick="closePopup()">X</div>
-    <h2>🛠️ Under Construction</h2>
-    <p>Hold on! The ducks are still writing this part of the blog.<br><br>Come back soon or bring snacks for motivation 🐣</p>
-    <button onclick="closePopup()">OK</button>
-  </div>
-
-  <script src="script.js"></script>
+<body class="">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header"><a class="site-name" href="index.html">K0P1</a><nav class="site-nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="learn-index.html">Learn</a><a href="blog.html">Blog</a><a href="about.html" aria-current="page">About</a></nav><button class="theme-toggle" type="button" aria-label="Switch to light mode" title="Switch to light mode" hidden></button></header>
+<main class="reading" id="main-content">
+  <img src="image/kopi.png" width="108" height="108" alt="K0P1’s profile picture" class="profile">
+  <h1>Hey, I’m Jason.</h1>
+  <p class="lead">Also known as K0P1.</p>
+  <p>Coffee, security research, and CTF. That’s the short version.</p>
+  <p><a href="files/Jasonkkf-CV.pdf" target="_blank" rel="noopener">View my CV (PDF) ↗</a></p>
+  <section class="text-section" aria-labelledby="site-heading">
+    <h2 id="site-heading">A place to learn in public.</h2>
+    <p>This site is home to my lessons on web development, web security, and networking. The idea is simple: explain a concept, show the code, and leave room to experiment.</p>
+    <p>If you’re here to learn, <a href="learn-index.html">the lesson collection</a> is a good place to start.</p>
+  </section>
+  <section class="text-section" aria-labelledby="connect-heading">
+    <h2 id="connect-heading">Find me elsewhere</h2>
+    <div class="social-links"><a href="https://github.com/k0p1-git">GitHub ↗</a><a href="https://www.linkedin.com/in/jasonkkf/">LinkedIn ↗</a></div>
+  </section>
+</main>
+<footer class="site-footer"><span>K0P1</span><a href="https://github.com/K0p1-Git">GitHub ↗</a></footer>
 </body>
 </html>

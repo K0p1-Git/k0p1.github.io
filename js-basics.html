@@ -4,178 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>JavaScript Basics: Examples, Code, Notes</title>
+<script src="theme.js"></script>
+  <link rel="stylesheet" href="style.css">
   <style>
-    :root {
-      --ink: #172033;
-      --muted: #5d6980;
-      --paper: #fbfcff;
-      --panel: #ffffff;
-      --line: #d9e0ec;
-      --accent: #7c3aed;
-      --accent-dark: #5222b8;
-      --soft: #f3edff;
-      --code-bg: #111827;
-      --code-ink: #edf2ff;
-      --console-bg: #0b1020;
-      --console-ink: #8ef0b2;
-      --good: #13795b;
-      --warn: #9a5b00;
-      --shadow: 0 10px 30px rgba(23, 32, 51, 0.08);
-    }
-
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      font-family: Arial, Helvetica, sans-serif;
-      color: var(--ink);
-      background: var(--paper);
-      line-height: 1.5;
-    }
-
-    header{background:#32146f;
-      color: white;
-      padding: 32px 20px 28px;
-    }
-
-    .wrap { max-width: 1120px; margin: 0 auto; }
-    .hero {
-      display: grid;
-      grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.65fr);
-      gap: 24px;
-      align-items: center;
-    }
-
-    h1, h2, h3 { line-height: 1.15; }
-    h1 { margin: 0 0 12px; font-size: clamp(2rem, 4vw, 3.35rem); }
-    header p { margin: 0; max-width: 760px; color: #eee7ff; font-size: 1.08rem; }
-    header .credit {
-      margin: 0 0 12px;
-      font-size: 0.98rem;
-      color: #ffffff;
-      font-weight: 700;
-    }
-    header .credit a { color: #ffffff; }
-
-    .hero-box {
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      border-radius: 8px;
-      padding: 16px;
-    }
-    .hero-box strong { display: block; margin-bottom: 8px; color: white; }
-    .hero-box ul { margin: 0; padding-left: 20px; color: #f4efff; }
-
-    nav {
-      position: sticky;
-      top: 0;
-      z-index: 10;
-      background: rgba(251, 252, 255, 0.96);
-      border-bottom: 1px solid var(--line);
-      backdrop-filter: blur(8px);
-    }
-    .nav-inner {
-      display: flex;
-      gap: 12px;
-      padding: 12px 20px;
-      overflow-x: auto;
-    }
-    .nav-inner a {
-      flex: 0 0 auto;
-      color: var(--accent-dark);
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 0.9rem;
-      padding: 8px 10px;
-      border-radius: 8px;
-    }
-    .nav-inner a:hover, .nav-inner a:focus { background: var(--soft); outline: none; }
-
-    main { padding: 26px 20px 56px; }
-    .intro {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
-      margin-bottom: 26px;
-    }
-    .intro-item, .lesson, .playground {
-      background: var(--panel);
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      box-shadow: var(--shadow);
-    }
-    .intro-item { padding: 16px; }
-    .intro-item h2 { margin: 0 0 8px; font-size: 1.25rem; }
-    .intro-item p { margin: 0; color: var(--muted); }
-
-    .lesson {
-      margin: 18px 0;
-      overflow: hidden;
-    }
-    .lesson-title {
-      display: flex;
-      gap: 12px;
-      align-items: start;
-      padding: 18px 18px 14px;
-      border-bottom: 1px solid var(--line);
-      background: #faf7ff;
-    }
-    .number {
-      width: 34px;
-      height: 34px;
-      display: grid;
-      place-items: center;
-      flex: 0 0 auto;
-      border-radius: 8px;
-      background: var(--accent);
-      color: white;
-      font-weight: 800;
-    }
-    .lesson-title h2 { margin: 0 0 4px; font-size: 1.38rem; }
-    .lesson-title p { margin: 0; color: var(--muted); }
-
-    .lesson-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(240px, 0.8fr);
-    }
-    .pane {
-      min-width: 0;
-      padding: 18px;
-      border-right: 1px solid var(--line);
-    }
-    .pane:last-child { border-right: 0; }
-    .pane h3 {
-      margin: 0 0 10px;
-      font-size: 0.95rem;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      color: var(--accent-dark);
-    }
-
-    .example-box {
-      border: 1px dashed #c6b6ec;
-      border-radius: 8px;
-      padding: 14px;
-      background: #ffffff;
-      min-height: 98px;
-      overflow-wrap: anywhere;
-    }
-    pre {
-      margin: 0;
-      white-space: pre-wrap;
-      overflow-wrap: anywhere;
-      background: var(--code-bg);
-      color: var(--code-ink);
-      padding: 14px;
-      border-radius: 8px;
-      font-size: 0.93rem;
-      line-height: 1.45;
-    }
-    code { font-family: Consolas, "Courier New", monospace; }
-    .notes { margin: 0; padding-left: 18px; color: var(--muted); }
-    .notes li { margin-bottom: 8px; }
-
-    .console {
+.console{
       background: var(--console-bg);
       color: var(--console-ink);
       border-radius: 8px;
@@ -184,14 +16,14 @@
       min-height: 78px;
       border: 1px solid #29324a;
     }
-    .console span { display: block; color: #d7e0ff; }
-    .console span::before { content: "> "; color: #8ef0b2; }
-    .operator-grid {
+.console span{ display: block; color: #d7e0ff; }
+.console span::before{ content: "> "; color: #8ef0b2; }
+.operator-grid{
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 8px;
     }
-    .op {
+.op{
       border: 1px solid var(--line);
       border-radius: 8px;
       padding: 10px;
@@ -199,13 +31,13 @@
       text-align: center;
       font-weight: 800;
     }
-    .box-demo {
+.box-demo{
       display: flex;
       align-items: center;
       gap: 12px;
       flex-wrap: wrap;
     }
-    .variable-box {
+.variable-box{
       min-width: 92px;
       border: 2px solid var(--accent);
       border-radius: 8px;
@@ -213,57 +45,28 @@
       background: #fbfaff;
       text-align: center;
     }
-    .variable-box strong {
+.variable-box strong{
       display: block;
       background: var(--accent);
       color: white;
       padding: 6px;
     }
-    .variable-box span { display: block; padding: 14px; font-size: 1.2rem; font-weight: 800; }
-    .copy-row { display: flex; justify-content: space-between; gap: 10px; align-items: center; margin-bottom: 8px; }
-    .copy-button {
-      border: 1px solid var(--line);
-      background: white;
-      color: var(--accent-dark);
-      border-radius: 8px;
-      padding: 6px 9px;
-      cursor: pointer;
-      font-weight: 700;
-    }
-    .copy-button:hover { background: var(--soft); }
-
-    .playground {
-      margin-top: 28px;
-      overflow: hidden;
-    }
-    .playground-header {
-      padding: 18px;
-      border-bottom: 1px solid var(--line);
-      background: #faf7ff;
-    }
-    .playground-header h2 { margin: 0 0 6px; }
-    .playground-header p { margin: 0; color: var(--muted); }
-    .playground-body {
-      display: grid;
-      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
-      gap: 18px;
-      padding: 18px;
-    }
-    .calculator {
+.variable-box span{ display: block; padding: 14px; font-size: 1.2rem; font-weight: 800; }
+.calculator{
       border: 2px solid #6d5f95;
       border-radius: 8px;
       padding: 16px;
       background: #f7f3ff;
     }
-    .calculator label { display: block; margin: 10px 0 6px; font-weight: 700; }
-    .calculator input {
+.calculator label{ display: block; margin: 10px 0 6px; font-weight: 700; }
+.calculator input{
       width: 100%;
       padding: 10px;
       border: 1px solid #a99bd0;
       border-radius: 8px;
       font-size: 1rem;
     }
-    .calculator button {
+.calculator button{
       margin-top: 12px;
       padding: 10px 14px;
       border: 0;
@@ -273,8 +76,8 @@
       font-weight: 800;
       cursor: pointer;
     }
-    .calculator button:hover { background: var(--accent-dark); }
-    .result {
+.calculator button:hover{ background: var(--accent-dark); }
+.result{
       margin-top: 12px;
       padding: 12px;
       border-radius: 8px;
@@ -284,20 +87,16 @@
       font-weight: 800;
       min-height: 48px;
     }
-    footer { margin-top: 28px; color: var(--muted); text-align: center; }
-
-    @media (max-width: 900px) {
-      .hero, .intro, .lesson-grid, .playground-body { grid-template-columns: 1fr; }
-      .pane { border-right: 0; border-bottom: 1px solid var(--line); }
-      .pane:last-child { border-bottom: 0; }
-    }
   </style>
+  <link rel="stylesheet" href="lessons.css">
 </head>
-<body>
-  <header>
+<body class="lesson-page dev-lesson js-basics">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header wide"><a class="site-name" href="index.html">K0P1</a><nav class="site-nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="learn-index.html">Learn</a><a href="blog.html">Blog</a><a href="about.html">About</a></nav><button class="theme-toggle" type="button" aria-label="Switch to light mode" title="Switch to light mode" hidden></button></header>
+  <header class="lesson-hero">
     <div class="wrap hero">
       <div>
-        <h1>JavaScript Basics</h1>
+        <p class="eyebrow">Web development / Lesson 03</p><h1>JavaScript Basics</h1>
         <p class="credit">Lesson material made by Jason. Can be found on <a href="https://github.com/K0p1-Git" target="_blank" rel="noopener">GitHub</a>.</p>
         <p>A beginner lesson companion for writing JavaScript, printing to the console, combining strings, using numbers, and understanding variables.</p>
       </div>
@@ -312,7 +111,7 @@
     </div>
   </header>
 
-  <nav aria-label="Lesson sections">
+  <nav class="section-nav" aria-label="Lesson sections">
     <div class="wrap nav-inner">
       <a href="#programming">Programming</a>
       <a href="#console">Console</a>
@@ -328,7 +127,7 @@
     </div>
   </nav>
 
-  <main class="wrap">
+  <main class="wrap" id="main-content">
     <section class="intro" aria-label="JavaScript recap">
       <div class="intro-item">
         <h2>HTML = Content</h2>
@@ -365,7 +164,7 @@
         </div>
         <div class="pane">
           <div class="copy-row"><h3>Code</h3><button class="copy-button" type="button">Copy</button></div>
-          <pre><code>// Instruction 1
+          <pre tabindex="0" aria-label="Code sample"><code>// Instruction 1
 console.log(2 + 3)
 
 // Instruction 2
@@ -402,7 +201,7 @@ console.log("Hello from JavaScript!")</code></pre>
         </div>
         <div class="pane">
           <div class="copy-row"><h3>Code</h3><button class="copy-button" type="button">Copy</button></div>
-          <pre><code>console.log(1337)</code></pre>
+          <pre tabindex="0" aria-label="Code sample"><code>console.log(1337)</code></pre>
         </div>
         <div class="pane">
           <h3>Notes</h3>
@@ -439,7 +238,7 @@ console.log("Hello from JavaScript!")</code></pre>
         </div>
         <div class="pane">
           <div class="copy-row"><h3>Code</h3><button class="copy-button" type="button">Copy</button></div>
-          <pre><code>console.log(10 + 5)
+          <pre tabindex="0" aria-label="Code sample"><code>console.log(10 + 5)
 console.log(10 - 5)
 console.log(10 * 5)
 console.log(10 / 5)
@@ -477,7 +276,7 @@ console.log(2 ** 3)</code></pre>
         </div>
         <div class="pane">
           <div class="copy-row"><h3>Code</h3><button class="copy-button" type="button">Copy</button></div>
-          <pre><code>console.log("H" + "i")
+          <pre tabindex="0" aria-label="Code sample"><code>console.log("H" + "i")
 console.log("Hello " + "World")
 console.log("What " + "a " + "time!")</code></pre>
         </div>
@@ -514,7 +313,7 @@ console.log("What " + "a " + "time!")</code></pre>
         </div>
         <div class="pane">
           <div class="copy-row"><h3>Code</h3><button class="copy-button" type="button">Copy</button></div>
-          <pre><code>// Calculate the circumference of the sun in km
+          <pre tabindex="0" aria-label="Code sample"><code>// Calculate the circumference of the sun in km
 console.log(2 * 3.14 * 696340)
 
 /*
@@ -553,7 +352,7 @@ console.log("So is this line")
         </div>
         <div class="pane">
           <div class="copy-row"><h3>Code</h3><button class="copy-button" type="button">Copy</button></div>
-          <pre><code>var side = 10
+          <pre tabindex="0" aria-label="Code sample"><code>var side = 10
 
 console.log(side)</code></pre>
         </div>
@@ -589,7 +388,7 @@ console.log(side)</code></pre>
         </div>
         <div class="pane">
           <div class="copy-row"><h3>Code</h3><button class="copy-button" type="button">Copy</button></div>
-          <pre><code>var a = "Woohoo "
+          <pre tabindex="0" aria-label="Code sample"><code>var a = "Woohoo "
 var b = "JavaScript!"
 console.log(a + b)
 
@@ -625,7 +424,7 @@ console.log(a + b)</code></pre>
         </div>
         <div class="pane">
           <div class="copy-row"><h3>Code</h3><button class="copy-button" type="button">Copy</button></div>
-          <pre><code>var distanceToTheMoonMeters = (10 ** 8) * 3.84
+          <pre tabindex="0" aria-label="Code sample"><code>var distanceToTheMoonMeters = (10 ** 8) * 3.84
 var distanceToTheMoonKm = distanceToTheMoonMeters / 1000
 
 console.log(distanceToTheMoonKm)</code></pre>
@@ -662,7 +461,7 @@ console.log(distanceToTheMoonKm)</code></pre>
         </div>
         <div class="pane">
           <div class="copy-row"><h3>Code</h3><button class="copy-button" type="button">Copy</button></div>
-          <pre><code>var side = 10
+          <pre tabindex="0" aria-label="Code sample"><code>var side = 10
 
 console.log("The perimeter is:")
 console.log(side * 4)
@@ -702,7 +501,7 @@ console.log(side * side)</code></pre>
         </div>
         <div class="pane">
           <div class="copy-row"><h3>Code</h3><button class="copy-button" type="button">Copy</button></div>
-          <pre><code>var distanceToTheMoonMeters = (10 ** 8) * 3.84
+          <pre tabindex="0" aria-label="Code sample"><code>var distanceToTheMoonMeters = (10 ** 8) * 3.84
 var stepDistance = 0.7
 var stepsPerMinute = 60
 
@@ -739,7 +538,7 @@ console.log("Years to the moon: " + years)</code></pre>
         </div>
         <div>
           <div class="copy-row"><h3>Code</h3><button class="copy-button" type="button">Copy</button></div>
-          <pre><code>var side = 10
+          <pre tabindex="0" aria-label="Code sample"><code>var side = 10
 var perimeter = side * 4
 var area = side * side
 
@@ -785,6 +584,7 @@ console.log("Area: " + area)</code></pre>
       result.textContent = "Perimeter: " + perimeter + ". Area: " + area + ".";
     });
   </script>
+<nav class="lesson-pagination wrap" aria-label="Lesson navigation"><a href="inline-styles.html">← Inline Styles</a><a href="adding-interaction.html">Adding Interaction →</a></nav>
+<footer class="site-footer wide"><span>K0P1</span><a href="https://github.com/K0p1-Git">GitHub ↗</a></footer>
 </body>
 </html>
-

@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="My local LLM journey on an RTX 5070 Ti: memory tuning, llama.cpp, Strata, Basalt, and the move from under 50 to around 300 tokens per second.">
+  <title>How I Pushed My RTX 5070 Ti From &lt;50 to 300 TPS on a Local LLM | K0P1</title>
+  <script src="../theme.js"></script>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../blog.css">
+</head>
+<body class="blog-post">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header"><a class="site-name" href="../index.html">K0P1</a><nav class="site-nav" aria-label="Main navigation"><a href="../index.html">Home</a><a href="../learn-index.html">Learn</a><a href="../blog.html" aria-current="page">Blog</a><a href="../about.html">About</a></nav><button class="theme-toggle" type="button" aria-label="Switch to light mode" title="Switch to light mode" hidden></button></header>
+<main class="reading post-reading" id="main-content">
+<a class="post-back" href="../blog.html">← All posts</a>
+<article>
+<header class="post-header"><h1>How I Pushed My RTX 5070 Ti From &lt;50 to 300 TPS on a Local LLM</h1><p class="post-author">By Jason</p></header>
+<figure class="post-proof">
+  <a href="../image/blog/local-llm/basalt.png" target="_blank" rel="noopener" aria-label="Open the original Basalt screenshot"><img src="../image/blog/local-llm/basalt.png" width="435" height="264" alt="Basalt terminal showing TPS: 342.4 tok/s. Personal details are redacted in the original screenshot." decoding="async" fetchpriority="high"></a>
+</figure>
+<p>So, I’ve just graduated from NUS. <code class="terminal-snippet">echo &quot;yay!&quot; &amp;&amp; exit 0</code>. Lately, I’ve been looking for ways to automate parts of my work while keeping the data I’m working with on my own machine. That’s what got me into running local LLMs at the start of the year. For my first blog post, I thought I’d write about what I’ve tried, what worked, and, well, what I ended up going back on.</p>
+
+<p>I was fortunate enough to upgrade to an RTX 5070 Ti and 32 GB of DDR5 RAM before the whole AI price hike. Having the hardware helped, but there was still a lot of tweaking between downloading a model and getting something I actually wanted to use.</p>
+
+<p>I started with <a href="https://ollama.com/">Ollama</a>. It was easy enough to install, pull a model, and start chatting. I no longer have measurements from that setup, so I’ve put <strong>~20 TPS</strong> in the table as an illustrative estimate. What I do remember is the wait. It was usable, but longer answers could feel painfully slow.</p>
+
+<p>That sent me looking at <a href="https://github.com/ggml-org/llama.cpp">llama.cpp</a>, which gave me more control over where the model ran and how it used memory. I eventually got to <strong>44–48 tokens per second (TPS)</strong> with an NVFP4 model. I also tried <a href="https://github.com/Anbeeld/beellama.cpp">BeeLlama</a> and then <a href="https://github.com/niko1221/strata">Strata</a> before landing on <a href="https://github.com/jesdga95/basalt">Basalt</a>. These days, I’m seeing around <strong>300 TPS</strong>, with saved requests going higher than that.</p>
+
+<p>I’ve loosely called these setups “harnesses,” although most of what I was changing was the inference stack: the software loading and running the model. An agent harness such as <a href="https://pi.dev/">Pi</a> sits around that server and handles things like prompts, tools, and conversation management.</p>
+
+<p>That distinction started to matter once I was using the model for work. TPS tells me how fast the answer is being generated. <strong>Wall-clock time</strong> is how long I actually wait for a useful result, including prompt processing, tool use, and any corrections. Basalt has been better for me on that front, too. I’ll come back to that at the end.</p>
+
+<h2 id="some-benchmarks-from-my-day-to-day-use">Some “benchmarks” from my day-to-day use</h2>
+
+<p>I pulled these together from old logs and chats. Context limits, KV cache settings, available memory, and workloads all changed, so this is a record of my experiments rather than a controlled comparison. The entries marked “illustrative estimate” are placeholders where I don’t have measurements; the BeeLlama result is from memory.</p>
+
+<div class="post-table" role="region" aria-label="Output speed across local LLM setups; scroll horizontally for all columns" tabindex="0"><table><thead><tr><th scope="col">Stage</th><th scope="col">Model or setup</th><th scope="col">Output speed</th></tr></thead><tbody><tr><th scope="row">Ollama</th><td>Earlier local setup</td><td><strong>~20 TPS — illustrative estimate</strong></td></tr><tr><th scope="row">llama.cpp b9194</th><td>Qwen3.6-35B-A3B Abliterated Heretic, Q6_K</td><td><strong>~25 TPS — illustrative estimate</strong></td></tr><tr><th scope="row">llama.cpp b9194</th><td>Qwen3.6-35B-A3B Abliterated Heretic, Q4_K_M</td><td><strong>~30 TPS — illustrative estimate</strong></td></tr><tr><th scope="row">llama.cpp b10448</th><td>Huihui Qwen3.6-35B-A3B NVFP4</td><td>44.3 TPS; later chat records ~47–48 TPS</td></tr><tr><th scope="row">BeeLlama 0.4.3</th><td>Qwen3.8-27B IQ4_XS / Huihui Q3</td><td><strong>~50 TPS — recalled result</strong></td></tr><tr><th scope="row">Strata</th><td>Qwen3.8-Flash-Next Coder IQ1_M</td><td>29.7–57.3 TPS in recovered historical excerpts</td></tr><tr><th scope="row">Basalt, initial setup</th><td>Qwen4-35B-A3B Uncensored NVFP4</td><td>58 TPS</td></tr><tr><th scope="row">Basalt, early use</th><td>Qwen4-35B-A3B Uncensored NVFP4</td><td>~120 TPS</td></tr><tr><th scope="row">Basalt, later setup tests</th><td>Qwen4-35B-A3B Uncensored NVFP4</td><td>191.2 TPS; another run 206.4 TPS</td></tr><tr><th scope="row">Basalt, later usage</th><td>Qwen4-35B-A3B Uncensored NVFP4</td><td>300+ TPS on multiple requests</td></tr></tbody></table></div>
+
+<figure class="post-figure">
+  <a class="post-image-link" href="../image/blog/local-llm/01-output-rate-history.svg" target="_blank" rel="noopener" aria-label="How the output rate changed — open full size">
+    <picture><source srcset="../image/blog/local-llm/01-output-rate-history.svg" type="image/svg+xml"><img src="../image/blog/local-llm/01-output-rate-history.png" width="2560" height="1480" alt="Historical output speeds across Ollama, llama.cpp, BeeLlama, Strata and Basalt, distinguishing illustrative estimates, recalled results, and recorded results." loading="lazy" decoding="async"></picture>
+  </a>
+  <figcaption><span>How the output rate changed</span><a href="../image/blog/local-llm/01-output-rate-history.svg" target="_blank" rel="noopener">View full size ↗</a></figcaption>
+</figure>
+
+<h2 id="first-making-the-model-fit-well">First: making the model fit well</h2>
+
+<p>One of the first things that puzzled me was seeing llama.cpp use only about 6 GB of my 16 GB of VRAM. I had the card, so naturally I wanted to see whether using more of it would help. At the time, I was running Q4_K_M and Q6_K versions of Qwen3.6-35B-A3B, with some expert layers on the CPU. I started adjusting that split to see what my machine could handle.</p>
+
+<figure class="post-figure">
+  <a class="post-image-link" href="../image/blog/local-llm/02-memory-budget.svg" target="_blank" rel="noopener" aria-label="The GPU has to share its memory — open full size">
+    <picture><source srcset="../image/blog/local-llm/02-memory-budget.svg" type="image/svg+xml"><img src="../image/blog/local-llm/02-memory-budget.png" width="2560" height="1128" alt="The RTX 5070 Ti memory budget: model weights, KV cache, and working space share 16 GB of VRAM, while CPU experts and other applications use system RAM." loading="lazy" decoding="async"></picture>
+  </a>
+  <figcaption><span>The GPU has to share its memory</span><a href="../image/blog/local-llm/02-memory-budget.svg" target="_blank" rel="noopener">View full size ↗</a></figcaption>
+</figure>
+
+<p>I didn’t start out with NVFP4. I tried the conventional GGUF quants first, including Q3 variants along the way, and only later realized how well NVFP4 could suit my card. It’s NVIDIA’s four-bit floating-point format: it stores values at lower precision, with shared scaling factors to help represent their range. Blackwell GPUs, including my 5070 Ti, support it natively, but the engine still needs the right kernels to make use of that support. <a href="https://developer.nvidia.com/nvfp4">NVIDIA’s NVFP4 explanation</a></p>
+
+<p>By August, I was running Huihui’s Qwen3.6-35B-A3B NVFP4 model at 44.3 TPS with an 8,192-token context limit. After more tweaking, I was seeing roughly 47–48 TPS with the limit set to 128,000, dropping towards 40–44 TPS during coding.</p>
+
+<p>That 128,000 was the maximum I’d allowed, not a full context window on every request. I wanted room for longer conversations and coding tasks, but I also had to leave memory for the model and everything else running on the PC. Getting it to load was one thing. Keeping the rest of the machine usable was another.</p>
+
+<p>BeeLlama was another experiment, this time with 27B models, KVarN to compress the context cache, and MTP drafting. A Reddit post showing around 50 TPS on different hardware prompted me to try it, and I ended up getting similar performance on my own setup.</p>
+
+<p>At that point, I could get a useful model running at around 50 TPS. Strata tempted me into trying something larger.</p>
+
+<h2 id="strata-capacity-came-with-memory-constraints">Strata: capacity came with memory constraints</h2>
+
+<p>Strata made larger mixture-of-experts (MoE) models an option. These models only activate a subset of their experts for each token. Strata keeps frequently used experts in GPU memory and can use system RAM or files on disk for the rest, which is how a model larger than my VRAM can still run. The catch is that moving all that data around takes time. <a href="https://github.com/Niko1221/Strata/blob/main/docs/DETAILS.md">Strata documentation</a></p>
+
+<p>With Flash-Next, part of that large download is an <strong>n-gram lookup table</strong>, which supplies per-layer embeddings (PLE) for short token sequences. Strata can leave this table on an SSD and fetch the rows it needs, saving VRAM for the experts and context cache. So I didn’t need the entire download sitting on the GPU, but I did need the storage and memory setup to keep up with those reads. <a href="https://github.com/Niko1221/Strata/blob/main/docs/DETAILS.md#how-it-works">Strata’s memory layout</a></p>
+
+<figure class="post-figure">
+  <a class="post-image-link" href="../image/blog/local-llm/03-strata-memory-tiers.svg" target="_blank" rel="noopener" aria-label="Strata’s three memory tiers — open full size">
+    <picture><source srcset="../image/blog/local-llm/03-strata-memory-tiers.svg" type="image/svg+xml"><img src="../image/blog/local-llm/03-strata-memory-tiers.png" width="2560" height="1032" alt="Strata distributes frequently used experts and KV cache across GPU memory, other experts in system RAM, and the n-gram table and file-backed experts on SSD." loading="lazy" decoding="async"></picture>
+  </a>
+  <figcaption><span>Strata’s three memory tiers</span><a href="../image/blog/local-llm/03-strata-memory-tiers.svg" target="_blank" rel="noopener">View full size ↗</a></figcaption>
+</figure>
+
+<p>My Coder IQ1_M logs show between 29.7 and 57.3 TPS. I also tried Qwen3.8-Flash-Next Uncensored IQ3_XXS but ran into severe memory and disk bottlenecks. Coder IQ1_M gave me a lot more room for context, yet I struggled to get meaningful work out of it. Eventually, I went back to llama.cpp.</p>
+
+<p>Being able to run a larger model sounded like an upgrade. In practice, I preferred the setup that helped me get things done.</p>
+
+<h2 id="basalt-a-stack-aimed-at-my-gpu">Basalt: a stack aimed at my GPU</h2>
+
+<p>Then came Basalt. It targets NVIDIA Blackwell GPUs and can spread supported MoE experts across GPU memory and system RAM. Since I was already using a 5070 Ti, it seemed worth trying. <a href="https://github.com/jesdga95/basalt">Basalt repository</a></p>
+
+<p>I’m running <strong>Shockem/Qwen4-35B-A3B-Uncensored-NVFP4-Basalt</strong>. The routed experts use NVFP4, while other components use different formats. The pack also includes a DFlash 2 drafter, which is important to how this setup generates so quickly. <a href="https://huggingface.co/Shockem/Qwen4-35B-A3B-Uncensored-NVFP4-Basalt">Model card</a></p>
+
+<p>DFlash 2 proposes several upcoming tokens, and the main model then checks them together. If enough proposals are accepted, it can produce multiple output tokens per verification pass. The benefit varies with the task and how often the drafter gets it right. My old llama.cpp NVFP4 setup had drafting disabled because of memory constraints, so this was another change alongside the engine and model. <a href="https://github.com/jesdga95/basalt/blob/main/docs/models/qwen4-35b-a3b.md#drafting">Basalt’s drafting documentation</a></p>
+
+<figure class="post-figure">
+  <a class="post-image-link" href="../image/blog/local-llm/04-basalt-draft-verify.svg" target="_blank" rel="noopener" aria-label="Draft, verify, accept — open full size">
+    <picture><source srcset="../image/blog/local-llm/04-basalt-draft-verify.svg" type="image/svg+xml"><img src="../image/blog/local-llm/04-basalt-draft-verify.png" width="2560" height="1104" alt="A drafter proposes six tokens, the main model verifies the block, and the first four are accepted in this illustration." loading="lazy" decoding="async"></picture>
+  </a>
+  <figcaption><span>Draft, verify, accept</span><a href="../image/blog/local-llm/04-basalt-draft-verify.svg" target="_blank" rel="noopener">View full size ↗</a></figcaption>
+</figure>
+
+<p>There’s still a memory tradeoff. As the conversation grows, the KV cache needs more space, leaving less room for experts on the GPU. Basalt manages those caches, but available memory still affects how much data has to move around.</p>
+
+<p>It wasn’t <strong>300 TPS</strong> straight away, either. My first saved test produced 128 tokens at 58 TPS. Later, I was averaging around 120 TPS, and a subsequent test reached 191.2 TPS. After freeing up resources, I started seeing 300+ TPS requests.</p>
+
+<p>My saved logs include 85 requests at or above <strong>300 TPS</strong>. One generated 7,391 tokens at 326.4 TPS; another produced 1,574 tokens at 411.4 TPS. Across all 1,632 nonzero, non-cancelled requests, though, the median was 221.6 TPS. Total output divided by total decode time came to 220.9 TPS. So 300 is what I’m seeing now, while the longer history sits closer to 221.</p>
+
+<p>For the work I’m doing, the model feels close to Opus 4.8. That’s my impression from using it. Running it locally also means I don’t have a hosted service’s message quota to think about. It feels essentially “unlimited,” as long as my own hardware can keep up.</p>
+
+<h2 id="what-the-gain-means">What the gain means</h2>
+
+<p>Going from roughly 48 TPS to around <strong>300 TPS</strong> is about 6.25 times the output rate. That’s the improvement across my setups over time; I changed the model, engine, drafting method, and memory settings along the way. It doesn’t tell me how much of the gain came from Basalt alone.</p>
+
+<figure class="post-figure">
+  <a class="post-image-link" href="../image/blog/local-llm/05-output-rate-and-task-time.svg" target="_blank" rel="noopener" aria-label="The gain across my setups — open full size">
+    <picture><source srcset="../image/blog/local-llm/05-output-rate-and-task-time.svg" type="image/svg+xml"><img src="../image/blog/local-llm/05-output-rate-and-task-time.png" width="2560" height="552" alt="An earlier observation of about 48 TPS compared with a current observation of about 300 TPS: 6.25 times the output rate across different models and settings." loading="lazy" decoding="async"></picture>
+  </a>
+  <figcaption><span>The gain across my setups</span><a href="../image/blog/local-llm/05-output-rate-and-task-time.svg" target="_blank" rel="noopener">View full size ↗</a></figcaption>
+</figure>
+
+<p>The part I care about most is that Basalt also comes out ahead on wall-clock time in my day-to-day work. I spend less time waiting for a useful result, including the back-and-forth needed to finish a task. After trying a larger model and going back to my old setup, that matters more to me than whether something loads or posts a good TPS number.</p>
+
+<p>I started this wanting to automate parts of my work while keeping my data local. The setup took a few detours, but I now have something I actually want to keep using.</p>
+
+<hr>
+
+<p><strong>Disclosure:</strong> AI tools were used to correct grammar and improve sentence structure in this post.</p>
+</article>
+<nav class="post-end" aria-label="Post navigation"><a href="../blog.html">← All posts</a></nav>
+</main>
+<footer class="site-footer"><span>K0P1</span><a href="https://github.com/K0p1-Git">GitHub ↗</a></footer>
+</body>
+</html>

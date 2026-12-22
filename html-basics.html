@@ -4,280 +4,24 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>HTML Basics: Examples, Code, Notes</title>
+<script src="theme.js"></script>
+  <link rel="stylesheet" href="style.css">
   <style>
-    :root {
-      --ink: #172033;
-      --muted: #5d6980;
-      --paper: #fbfcff;
-      --panel: #ffffff;
-      --line: #d9e0ec;
-      --accent: #2563eb;
-      --accent-dark: #1744a3;
-      --soft: #eef4ff;
-      --code-bg: #101828;
-      --code-ink: #e8eefc;
-      --good: #13795b;
-      --warn: #9a5b00;
-      --shadow: 0 10px 30px rgba(23, 32, 51, 0.08);
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      margin: 0;
-      font-family: Arial, Helvetica, sans-serif;
-      color: var(--ink);
-      background: var(--paper);
-      line-height: 1.5;
-    }
-
-    header{background:#173b7a;
-      color: white;
-      padding: 32px 20px 28px;
-    }
-
-    .wrap {
-      max-width: 1120px;
-      margin: 0 auto;
-    }
-
-    .hero {
-      display: grid;
-      grid-template-columns: minmax(0, 1.4fr) minmax(280px, 0.6fr);
-      gap: 24px;
-      align-items: center;
-    }
-
-    h1, h2, h3 {
-      line-height: 1.15;
-    }
-
-    h1 {
-      margin: 0 0 12px;
-      font-size: clamp(2rem, 4vw, 3.4rem);
-    }
-
-    header p {
-      margin: 0;
-      max-width: 760px;
-      color: #dce8ff;
-      font-size: 1.08rem;
-    }
-
-    header .credit {
-      margin: 0 0 12px;
-      font-size: 0.98rem;
-      color: #ffffff;
-      font-weight: 700;
-    }
-
-    header .credit a {
-      color: #ffffff;
-    }
-
-    .hero-box {
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      border-radius: 8px;
-      padding: 16px;
-    }
-
-    .hero-box strong {
-      display: block;
-      margin-bottom: 8px;
-      color: white;
-    }
-
-    .hero-box ul {
-      margin: 0;
-      padding-left: 20px;
-      color: #e8f0ff;
-    }
-
-    nav {
-      position: sticky;
-      top: 0;
-      z-index: 10;
-      background: rgba(251, 252, 255, 0.96);
-      border-bottom: 1px solid var(--line);
-      backdrop-filter: blur(8px);
-    }
-
-    .nav-inner {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 12px 20px;
-      overflow-x: auto;
-    }
-
-    .nav-inner a {
-      flex: 0 0 auto;
-      color: var(--accent-dark);
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 0.9rem;
-      padding: 8px 10px;
-      border-radius: 8px;
-    }
-
-    .nav-inner a:hover,
-    .nav-inner a:focus {
-      background: var(--soft);
-      outline: none;
-    }
-
-    main {
-      padding: 26px 20px 56px;
-    }
-
-    .intro {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
-      margin-bottom: 26px;
-    }
-
-    .intro-item {
-      background: var(--panel);
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      padding: 16px;
-      box-shadow: var(--shadow);
-    }
-
-    .intro-item h2 {
-      margin: 0 0 8px;
-      font-size: 1.25rem;
-    }
-
-    .intro-item p {
-      margin: 0;
-      color: var(--muted);
-    }
-
-    .lesson {
-      background: var(--panel);
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      margin: 18px 0;
-      overflow: hidden;
-      box-shadow: var(--shadow);
-    }
-
-    .lesson-title {
-      display: flex;
-      gap: 12px;
-      align-items: start;
-      padding: 18px 18px 14px;
-      border-bottom: 1px solid var(--line);
-      background: #f7faff;
-    }
-
-    .number {
-      width: 34px;
-      height: 34px;
-      display: grid;
-      place-items: center;
-      flex: 0 0 auto;
-      border-radius: 8px;
-      background: var(--accent);
-      color: white;
-      font-weight: 800;
-    }
-
-    .lesson-title h2 {
-      margin: 0 0 4px;
-      font-size: 1.38rem;
-    }
-
-    .lesson-title p {
-      margin: 0;
-      color: var(--muted);
-    }
-
-    .lesson-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(240px, 0.8fr);
-      gap: 0;
-    }
-
-    .pane {
-      min-width: 0;
-      padding: 18px;
-      border-right: 1px solid var(--line);
-    }
-
-    .pane:last-child {
-      border-right: 0;
-    }
-
-    .pane h3 {
-      margin: 0 0 10px;
-      font-size: 0.95rem;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      color: var(--accent-dark);
-    }
-
-    .example-box {
-      border: 1px dashed #b4c3dc;
-      border-radius: 8px;
-      padding: 14px;
-      background: #ffffff;
-      min-height: 98px;
-      overflow-wrap: anywhere;
-    }
-
-    pre {
-      margin: 0;
-      white-space: pre-wrap;
-      overflow-wrap: anywhere;
-      background: var(--code-bg);
-      color: var(--code-ink);
-      padding: 14px;
-      border-radius: 8px;
-      font-size: 0.93rem;
-      line-height: 1.45;
-    }
-
-    code {
-      font-family: Consolas, "Courier New", monospace;
-    }
-
-    .notes {
-      margin: 0;
-      padding-left: 18px;
-      color: var(--muted);
-    }
-
-    .notes li {
-      margin-bottom: 8px;
-    }
-
-    .tag-demo {
+.tag-demo{
       border: 2px solid #6b8fd6;
       border-radius: 8px;
       padding: 10px;
       margin-top: 8px;
       background: #f5f8ff;
     }
-
-    .tag-label {
+.tag-label{
       display: inline-block;
       margin-bottom: 8px;
       color: var(--accent-dark);
       font-weight: 700;
       font-size: 0.88rem;
     }
-
-    .sample-image {
+.sample-image{
       width: 180px;
       height: 180px;
       object-fit: cover;
@@ -285,8 +29,7 @@
       border: 1px solid var(--line);
       background: #cfe1ff;
     }
-
-    .fake-image {
+.fake-image{
       display: grid;
       place-items: center;
       width: 220px;
@@ -299,8 +42,7 @@
         linear-gradient(135deg, #b7d2ff, #eaf2ff);
       border: 1px solid #aac2e8;
     }
-
-    .inline-note {
+.inline-note{
       display: inline-block;
       margin-top: 8px;
       padding: 6px 8px;
@@ -310,75 +52,7 @@
       font-size: 0.9rem;
       font-weight: 700;
     }
-
-    .playground {
-      margin-top: 28px;
-      background: #fff;
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      box-shadow: var(--shadow);
-      overflow: hidden;
-    }
-
-    .playground-header {
-      padding: 18px;
-      border-bottom: 1px solid var(--line);
-      background: #f7faff;
-    }
-
-    .playground-header h2 {
-      margin: 0 0 6px;
-    }
-
-    .playground-header p {
-      margin: 0;
-      color: var(--muted);
-    }
-
-    .playground-body {
-      display: grid;
-      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-      gap: 18px;
-      padding: 18px;
-    }
-
-    .safe {
-      border: 2px solid #415b83;
-      border-radius: 8px;
-      padding: 16px;
-      background: #f0f4fa;
-    }
-
-    .safe label {
-      display: block;
-      margin: 12px 0 6px;
-      font-weight: 700;
-    }
-
-    .safe input {
-      width: 100%;
-      padding: 10px;
-      border: 1px solid #9ca8ba;
-      border-radius: 8px;
-      font-size: 1rem;
-    }
-
-    .safe button {
-      margin-top: 12px;
-      padding: 10px 14px;
-      border: 0;
-      border-radius: 8px;
-      background: var(--accent);
-      color: white;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .safe button:hover {
-      background: var(--accent-dark);
-    }
-
-    .secret {
+.secret{
       display: none;
       margin-top: 14px;
       padding: 14px;
@@ -388,66 +62,22 @@
       color: var(--good);
       font-weight: 800;
     }
-
-    .message {
+.message{
       min-height: 24px;
       margin-top: 10px;
       color: var(--warn);
       font-weight: 700;
     }
-
-    .copy-row {
-      display: flex;
-      justify-content: space-between;
-      gap: 10px;
-      align-items: center;
-      margin-bottom: 8px;
-    }
-
-    .copy-button {
-      border: 1px solid var(--line);
-      background: white;
-      color: var(--accent-dark);
-      border-radius: 8px;
-      padding: 6px 9px;
-      cursor: pointer;
-      font-weight: 700;
-    }
-
-    .copy-button:hover {
-      background: var(--soft);
-    }
-
-    footer {
-      margin-top: 28px;
-      color: var(--muted);
-      text-align: center;
-    }
-
-    @media (max-width: 900px) {
-      .hero,
-      .intro,
-      .lesson-grid,
-      .playground-body {
-        grid-template-columns: 1fr;
-      }
-
-      .pane {
-        border-right: 0;
-        border-bottom: 1px solid var(--line);
-      }
-
-      .pane:last-child {
-        border-bottom: 0;
-      }
-    }
   </style>
+  <link rel="stylesheet" href="lessons.css">
 </head>
-<body>
-  <header>
+<body class="lesson-page dev-lesson html-basics">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header wide"><a class="site-name" href="index.html">K0P1</a><nav class="site-nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="learn-index.html">Learn</a><a href="blog.html">Blog</a><a href="about.html">About</a></nav><button class="theme-toggle" type="button" aria-label="Switch to light mode" title="Switch to light mode" hidden></button></header>
+  <header class="lesson-hero">
     <div class="wrap hero">
       <div>
-        <h1>HTML Basics</h1>
+        <p class="eyebrow">Web development / Lesson 01</p><h1>HTML Basics</h1>
         <p class="credit">Lesson material made by Jason. Can be found on <a href="https://github.com/K0p1-Git" target="_blank" rel="noopener">GitHub</a>.</p>
         <p>A beginner lesson companion. Each section shows what the browser displays, the HTML code that creates it, and simple notes for students seeing HTML for the first time.</p>
       </div>
@@ -462,7 +92,7 @@
     </div>
   </header>
 
-  <nav aria-label="Lesson sections">
+  <nav class="section-nav" aria-label="Lesson sections">
     <div class="wrap nav-inner">
       <a href="#webpages">Web Pages</a>
       <a href="#document">Document</a>
@@ -478,7 +108,7 @@
     </div>
   </nav>
 
-  <main class="wrap">
+  <main class="wrap" id="main-content">
     <section class="intro" aria-label="HTML, CSS, and JavaScript roles">
       <div class="intro-item">
         <h2>HTML = Content</h2>
@@ -516,7 +146,7 @@
             <h3>Code</h3>
             <button class="copy-button" type="button">Copy</button>
           </div>
-          <pre><code>&lt;h2&gt;Class News&lt;/h2&gt;
+          <pre tabindex="0" aria-label="Code sample"><code>&lt;h2&gt;Class News&lt;/h2&gt;
 &lt;p&gt;Today we are learning how web pages are built.&lt;/p&gt;
 &lt;button type="button"&gt;Like this lesson&lt;/button&gt;</code></pre>
         </div>
@@ -555,7 +185,7 @@
             <h3>Code</h3>
             <button class="copy-button" type="button">Copy</button>
           </div>
-          <pre><code>&lt;html&gt;
+          <pre tabindex="0" aria-label="Code sample"><code>&lt;html&gt;
   &lt;head&gt;
     &lt;title&gt;My First Page&lt;/title&gt;
   &lt;/head&gt;
@@ -597,7 +227,7 @@
             <h3>Code</h3>
             <button class="copy-button" type="button">Copy</button>
           </div>
-          <pre><code>&lt;!DOCTYPE html&gt;
+          <pre tabindex="0" aria-label="Code sample"><code>&lt;!DOCTYPE html&gt;
 &lt;html&gt;
   &lt;body&gt;
     &lt;p&gt;This is an HTML5 page.&lt;/p&gt;
@@ -638,7 +268,7 @@
             <h3>Code</h3>
             <button class="copy-button" type="button">Copy</button>
           </div>
-          <pre><code>&lt;div&gt;
+          <pre tabindex="0" aria-label="Code sample"><code>&lt;div&gt;
   &lt;p&gt;This is a paragraph.&lt;/p&gt;
 &lt;/div&gt;</code></pre>
         </div>
@@ -675,7 +305,7 @@
             <h3>Code</h3>
             <button class="copy-button" type="button">Copy</button>
           </div>
-          <pre><code>&lt;h1&gt;Big Heading&lt;/h1&gt;
+          <pre tabindex="0" aria-label="Code sample"><code>&lt;h1&gt;Big Heading&lt;/h1&gt;
 &lt;h2&gt;Smaller Heading&lt;/h2&gt;
 &lt;h3&gt;Smallest Heading&lt;/h3&gt;</code></pre>
         </div>
@@ -711,7 +341,7 @@
             <h3>Code</h3>
             <button class="copy-button" type="button">Copy</button>
           </div>
-          <pre><code>&lt;p&gt;This is my first paragraph.&lt;/p&gt;
+          <pre tabindex="0" aria-label="Code sample"><code>&lt;p&gt;This is my first paragraph.&lt;/p&gt;
 &lt;p&gt;This is another paragraph with a little more information.&lt;/p&gt;</code></pre>
         </div>
         <div class="pane">
@@ -756,7 +386,7 @@
             <h3>Code</h3>
             <button class="copy-button" type="button">Copy</button>
           </div>
-          <pre><code>&lt;ol&gt;
+          <pre tabindex="0" aria-label="Code sample"><code>&lt;ol&gt;
   &lt;li&gt;Open the file&lt;/li&gt;
   &lt;li&gt;Write HTML&lt;/li&gt;
   &lt;li&gt;Refresh the browser&lt;/li&gt;
@@ -799,7 +429,7 @@
             <h3>Code</h3>
             <button class="copy-button" type="button">Copy</button>
           </div>
-          <pre><code>&lt;a href="https://www.youtube.com"&gt;YouTube&lt;/a&gt;</code></pre>
+          <pre tabindex="0" aria-label="Code sample"><code>&lt;a href="https://www.youtube.com"&gt;YouTube&lt;/a&gt;</code></pre>
         </div>
         <div class="pane">
           <h3>Notes</h3>
@@ -833,7 +463,7 @@
             <h3>Code</h3>
             <button class="copy-button" type="button">Copy</button>
           </div>
-          <pre><code>&lt;p title="This text appears as a tooltip."&gt;
+          <pre tabindex="0" aria-label="Code sample"><code>&lt;p title="This text appears as a tooltip."&gt;
   Hover over this paragraph.
 &lt;/p&gt;
 
@@ -872,7 +502,7 @@
             <h3>Code</h3>
             <button class="copy-button" type="button">Copy</button>
           </div>
-          <pre><code>&lt;img src="my-image.jpg" alt="Description of image"&gt;
+          <pre tabindex="0" aria-label="Code sample"><code>&lt;img src="my-image.jpg" alt="Description of image"&gt;
 
 &lt;img src="my-image.jpg" width="300" height="300" alt="Description"&gt;</code></pre>
         </div>
@@ -909,7 +539,7 @@
             <h3>Code</h3>
             <button class="copy-button" type="button">Copy</button>
           </div>
-          <pre><code>&lt;a href="https://example.com"&gt;
+          <pre tabindex="0" aria-label="Code sample"><code>&lt;a href="https://example.com"&gt;
   &lt;img src="my-image.jpg" alt="Clickable picture"&gt;
 &lt;/a&gt;</code></pre>
         </div>
@@ -945,7 +575,7 @@
             <h3>Code</h3>
             <button class="copy-button" type="button">Copy</button>
           </div>
-          <pre><code>&lt;span&gt;First line&lt;/span&gt;&lt;br&gt;
+          <pre tabindex="0" aria-label="Code sample"><code>&lt;span&gt;First line&lt;/span&gt;&lt;br&gt;
 &lt;span&gt;Second line after a break&lt;/span&gt;</code></pre>
         </div>
         <div class="pane">
@@ -986,7 +616,7 @@
             <h3>Code</h3>
             <button class="copy-button" type="button">Copy</button>
           </div>
-          <pre><code>&lt;label&gt;Name:&lt;/label&gt;
+          <pre tabindex="0" aria-label="Code sample"><code>&lt;label&gt;Name:&lt;/label&gt;
 &lt;input type="text" placeholder="Your name"&gt;
 
 &lt;input type="password" value="5ecretp@ss"&gt;
@@ -1025,7 +655,7 @@
             <h3>Code</h3>
             <button class="copy-button" type="button">Copy</button>
           </div>
-          <pre><code>&lt;label for="passcode"&gt;Passcode:&lt;/label&gt;
+          <pre tabindex="0" aria-label="Code sample"><code>&lt;label for="passcode"&gt;Passcode:&lt;/label&gt;
 &lt;input id="passcode" type="password"&gt;
 &lt;button type="button" id="unlock"&gt;Unlock Safe&lt;/button&gt;
 &lt;div id="secret"&gt;Secret image goes here&lt;/div&gt;
@@ -1093,8 +723,7 @@
       }
     });
   </script>
+<nav class="lesson-pagination wrap" aria-label="Lesson navigation"><a href="learn-index.html">← All lessons</a><a href="inline-styles.html">Inline Styles →</a></nav>
+<footer class="site-footer wide"><span>K0P1</span><a href="https://github.com/K0p1-Git">GitHub ↗</a></footer>
 </body>
 </html>
-
-
-

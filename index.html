@@ -1,36 +1,44 @@
-<!-- index.html -->
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <title>K0P1's Terminal Blog</title>
-  <link rel="stylesheet" href="style.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Coffee, security research, CTF, and hands-on lessons in web development, web security, and networking.">
+  <title>Home | K0P1</title>
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="style.css">
 </head>
-<body>
-  <div class="header">
-    <div class="motd">Welcome to <span style="color:lime">K0P1.com</span></div>
-    <div class="top-links">
-      <a href="index.html">/home</a>
-      <a href="learn-index.html">/learn</a>
-      <a href="#" onclick="showPopup()">/post</a>
-      <a href="about.html">/about</a>
-    </div>
-  </div>
-
-  <div class="goose-container" id="gooseContainer"></div>
-
-  <div class="terminal">
-    <span class="prompt">root@K0P1:~#</span>
-    <a id="changingLink" class="link" href="#"><span> cd ./</span><span id="changingText" class="changing"></span><span class="cursor">█</span></a>
-  </div>
-
-  <div class="popup" id="popup" style="display: none;">
-    <div class="close" onclick="closePopup()">X</div>
-    <h2>🛠️ Under Construction</h2>
-    <p>Hold on! The ducks are still writing this part of the blog.<br><br>Come back soon or bring snacks for motivation 🐣</p>
-    <button onclick="closePopup()">OK</button>
-  </div>
-
-  <script src="script.js"></script>
+<body class="">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header"><a class="site-name" href="index.html">K0P1</a><nav class="site-nav" aria-label="Main navigation"><a href="index.html" aria-current="page">Home</a><a href="learn-index.html">Learn</a><a href="blog.html">Blog</a><a href="about.html">About</a></nav><button class="theme-toggle" type="button" aria-label="Switch to light mode" title="Switch to light mode" hidden></button></header>
+<main class="reading" id="main-content">
+  <h1>Welcome to K0P1.com.</h1>
+  <p class="lead">Coffee, security research, and CTF.</p>
+  <p>I’m Jason. This is where I share what I’m learning, with examples you can read, try, and take apart.</p>
+  <section class="text-section" aria-labelledby="learn-heading">
+    <h2 id="learn-heading">Lesson materials</h2>
+    <p>These are supplementary lesson materials I put together for my students, with explanations, code, and interactive examples to support what we cover in class.</p>
+    <p>Feel free to use them for your own learning or teaching.</p>
+    <ul class="plain-list">
+      <li><a href="html-basics.html">Web development</a><br><span>HTML, CSS, JavaScript, and making things respond.</span></li>
+      <li><a href="sql-injection.html">Web security</a><br><span>SQL injection, cross-site scripting, and safer applications.</span></li>
+      <li><a href="packet-walkthrough.html">Networking</a><br><span>Follow a packet from your device to the internet and back.</span></li>
+    </ul>
+    <p><a href="learn-index.html">Browse all 10 lessons →</a></p>
+  </section>
+  <section class="text-section" aria-labelledby="elsewhere-heading">
+    <h2 id="elsewhere-heading">Elsewhere</h2>
+    <p>You can find my work on <a href="https://github.com/K0p1-Git">GitHub</a>, connect on <a href="https://www.linkedin.com/in/jasonkkf/">LinkedIn</a>, or <a href="about.html">read a little about me</a>.</p>
+  </section>
+  <section class="text-section" aria-labelledby="latest-post-heading">
+    <h2 id="latest-post-heading">Latest post</h2>
+    <p><a href="blog/local-llm-rtx-5070-ti.html">How I Pushed My RTX 5070 Ti From &lt;50 to 300 TPS on a Local LLM</a></p>
+  </section>
+  <div class="duck-note"><pre aria-hidden="true">  __
+&lt;(o )___
+ ( ._&gt;  )
+  `---'</pre><span>The duck’s still here.<br>Just taking a breather.</span></div>
+</main>
+<footer class="site-footer"><span>K0P1</span><a href="https://github.com/K0p1-Git">GitHub ↗</a></footer>
 </body>
 </html>

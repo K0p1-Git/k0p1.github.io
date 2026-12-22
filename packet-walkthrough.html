@@ -6,60 +6,19 @@
   <meta name="description" content="An interactive walkthrough of a packet travelling from a home device to Google and back." />
   <title>Packet Journey | K0P1</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000000'/%3E%3Cpath d='M5 16h22M16 5v22' stroke='%2300ff33' stroke-width='3'/%3E%3C/svg%3E" />
-  <style>
-    :root { --green:#00ff33; --dim:#0a7a23; --faint:#123d1d; --text:#c6c6c6; --bg:#000; }
-    * { box-sizing:border-box; }
-    body { margin:0; background:var(--bg); color:var(--text); font:16px/1.55 "Courier New", Courier, monospace; }
-    body::before { content:""; position:fixed; inset:0; pointer-events:none; opacity:.04; background:repeating-linear-gradient(0deg,#fff 0 1px,transparent 1px 4px); }
-    a { color:var(--green); }
-    .shell { max-width:1120px; margin:auto; padding:25px 32px 50px; }
-    header { display:flex; align-items:center; justify-content:space-between; gap:24px; border-bottom:1px solid var(--faint); padding-bottom:20px; }
-    h1 { color:var(--green); font-size:clamp(1.55rem,3.5vw,2.35rem); margin:0; letter-spacing:.04em; }
-    nav { display:flex; gap:2.2rem; font-weight:bold; font-size:1.1rem; }
-    nav a { text-decoration:none; }
-    nav a:hover { text-decoration:underline; }
-    .terminal { border:1px solid var(--green); box-shadow:0 0 20px #00ff3324; margin-top:34px; padding:30px; }
-    .prompt { color:var(--green); font-weight:bold; }
-    .muted { color:#8d8d8d; }
-    h2 { color:var(--green); font-size:1.5rem; margin:24px 0 8px; }
-    .intro { margin:0 0 24px; max-width:800px; }
-    .journey { display:grid; grid-template-columns:1fr auto 1fr auto 1fr auto 1fr; align-items:center; gap:10px; margin:25px 0 30px; }
-    .node { min-height:100px; border:1px solid var(--faint); padding:14px; text-align:center; color:#aaa; background:#020402; }
-    .node .icon { display:block; color:var(--green); font-size:1.75rem; line-height:1; }
-    .node b { color:var(--green); display:block; margin-top:7px; }
-    .node.active { border-color:var(--green); box-shadow:0 0 16px #00ff3330; color:#fff; }
-    .arrow { color:var(--dim); font-size:1.5rem; }
-    .stepbar { display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap; border-top:1px dashed var(--faint); border-bottom:1px dashed var(--faint); padding:13px 0; }
-    .badge { color:var(--green); border:1px solid var(--dim); padding:2px 8px; font-size:.82rem; white-space:nowrap; }
-    .content { display:grid; grid-template-columns:1.05fr .95fr; gap:24px; margin-top:24px; }
-    .panel { border:1px solid var(--faint); padding:21px; background:#010301; }
-    .panel h3 { color:var(--green); margin:0 0 14px; font-size:1.05rem; }
-    .event { color:#fff; font-size:1.08rem; margin:0 0 12px; }
-    .explain { margin:0; }
-    .layers { display:grid; gap:5px; }
-    .layer { display:grid; grid-template-columns:118px 1fr; border-left:3px solid var(--faint); padding:7px 9px; font-size:.9rem; }
-    .layer.on { border-color:var(--green); background:#00ff330b; }
-    .layer span:first-child { color:var(--green); font-weight:bold; }
-    .controls { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-top:23px; }
-    button { font:inherit; font-weight:bold; background:#020602; color:var(--green); border:1px solid var(--dim); padding:9px 14px; cursor:pointer; }
-    button:hover:not(:disabled) { background:#06310f; border-color:var(--green); }
-    button:disabled { opacity:.35; cursor:not-allowed; }
-    .counter { color:var(--green); }
-    .key { border-top:1px dashed var(--faint); margin-top:22px; padding-top:14px; font-size:.9rem; }
-    .key b { color:var(--green); }
-    @media (max-width:720px) { .shell{padding:18px;} header{align-items:flex-start; flex-direction:column;} nav{gap:1.2rem}.terminal{padding:20px}.journey{grid-template-columns:1fr;}.arrow{transform:rotate(90deg);text-align:center}.content{grid-template-columns:1fr}.node{min-height:74px}.layer{grid-template-columns:95px 1fr;font-size:.8rem} }
-  </style>
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="lessons.css">
 </head>
-<body>
-  <main class="shell">
-    <header>
-      <h1>Welcome to K0P1.com</h1>
-      <nav aria-label="Main navigation"><a href="https://k0p1.com/index.html">/home</a><a href="https://k0p1.com/learn-index.html">/learn</a><a href="https://k0p1.com/about.html">/about</a></nav>
-    </header>
+<body class="lesson-page network-lesson">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header wide"><a class="site-name" href="index.html">K0P1</a><nav class="site-nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="learn-index.html">Learn</a><a href="blog.html">Blog</a><a href="about.html">About</a></nav><button class="theme-toggle" type="button" aria-label="Switch to light mode" title="Switch to light mode" hidden></button></header>
+  <main class="shell" id="main-content">
+<header class="network-heading"><p class="eyebrow">Networking / Lesson 01</p><h1>The Packet Journey</h1><p class="lead">One request. Eight steps. There and back again.</p></header>
 
-    <section class="terminal" aria-live="polite">
-      <div><span class="prompt">root@K0P1:~/learn#</span> ./packet-journey --destination google.com</div>
-      <h2>Packet journey: home → Google → home</h2>
+    <section class="packet-lesson" aria-labelledby="journey-title">
+
+      <h2 id="journey-title">Packet journey: home → Google → home</h2>
       <p class="intro">Step through one HTTPS request. Notice that the <b>IP packet</b> keeps its destination, while the <b>Layer 2 frame</b> is removed and rebuilt for every routed link.</p>
 
       <div class="journey" id="journey" aria-label="Network path">
@@ -69,21 +28,17 @@
         <div class="node" data-node="3"><span class="icon">[WWW]</span><b>Google</b><small>142.250.0.0</small></div>
       </div>
 
-      <div class="stepbar"><span class="badge" id="direction">OUTBOUND REQUEST</span><span id="hopLabel">Step 1: device creates a frame</span><span class="muted">Use ← / → keys too</span></div>
+      <div class="stepbar"><span class="badge" id="direction">OUTBOUND REQUEST</span><span class="muted">Follow the highlighted device</span><span class="muted">Use ← / → keys too</span></div>
 
-      <div class="content">
-        <article class="panel">
-          <h3>// what happens now</h3>
-          <p class="event" id="event"></p>
-          <p class="explain" id="explain"></p>
-          <div class="key"><b>Remember:</b> destination IP = final destination. Destination MAC = the next device on the current link.</div>
-        </article>
-        <article class="panel">
-          <h3>// OSI encapsulation at this step</h3>
-          <div class="layers" id="layers"></div>
-        </article>
+      <div class="lesson packet-detail">
+        <div class="lesson-title"><span class="number" id="step-number">01</span><h2 id="hopLabel">Step 1: device creates a frame</h2></div>
+        <div class="lesson-grid" aria-live="polite">
+          <article class="pane"><h3>Example</h3><p class="event" id="event"></p><div class="key"><strong>Remember:</strong> destination IP = final destination. Destination MAC = the next device on the current link.</div></article>
+          <article class="pane"><h3>Code / Packet headers</h3><div class="layers" id="layers"></div></article>
+          <article class="pane"><h3>Notes</h3><p class="explain" id="explain"></p></article>
+        </div>
       </div>
-      <div class="controls"><button id="prev" type="button">[ ← prev ]</button><span class="counter" id="counter"></span><button id="next" type="button">[ next → ]</button></div>
+      <div class="controls"><button id="prev" type="button">← Previous</button><span class="counter" id="counter"></span><button id="next" type="button">Next →</button></div>
     </section>
   </main>
   <script>
@@ -99,8 +54,10 @@
     ];
     let i = 0;
     const rows = [['L7 Application','app'],['L4 Transport (TCP)','l4'],['L3 Network (IP)','l3'],['L2 Data link','l2'],['L1 Physical','bits placed on the current link']];
-    function render(){ const s=steps[i]; document.getElementById('direction').textContent=s.dir; document.getElementById('hopLabel').textContent=s.hop; document.getElementById('event').textContent=s.event; document.getElementById('explain').textContent=s.explain; document.getElementById('counter').textContent=`[ ${i+1} / ${steps.length} ]`; document.getElementById('prev').disabled=i===0; document.getElementById('next').disabled=i===steps.length-1; document.querySelectorAll('.node').forEach(n=>n.classList.toggle('active',+n.dataset.node===s.node)); document.getElementById('layers').innerHTML=rows.map(([label,key])=>`<div class="layer ${key==='l2'||key==='l3'||key==='l4'?'on':''}"><span>${label}</span><span>${key==='bits placed on the current link'?key:s[key]}</span></div>`).join(''); }
+    function render(){ const s=steps[i]; document.getElementById('step-number').textContent=String(i+1).padStart(2,'0'); document.getElementById('direction').textContent=s.dir; document.getElementById('hopLabel').textContent=s.hop; document.getElementById('event').textContent=s.event; document.getElementById('explain').textContent=s.explain; document.getElementById('counter').textContent=`[ ${i+1} / ${steps.length} ]`; document.getElementById('prev').disabled=i===0; document.getElementById('next').disabled=i===steps.length-1; document.querySelectorAll('.node').forEach(n=>n.classList.toggle('active',+n.dataset.node===s.node)); document.getElementById('layers').innerHTML=rows.map(([label,key])=>`<div class="layer ${key==='l2'||key==='l3'||key==='l4'?'on':''}"><span>${label}</span><span>${key==='bits placed on the current link'?key:s[key]}</span></div>`).join(''); }
     document.getElementById('prev').onclick=()=>{if(i){i--;render()}}; document.getElementById('next').onclick=()=>{if(i<steps.length-1){i++;render()}}; document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')document.getElementById('next').click(); if(e.key==='ArrowLeft')document.getElementById('prev').click()}); render();
   </script>
+<nav class="lesson-pagination wrap" aria-label="Lesson navigation"><a href="learn-index.html">← All lessons</a><a href="html-basics.html">Explore web development →</a></nav>
+<footer class="site-footer wide"><span>K0P1</span><a href="https://github.com/K0p1-Git">GitHub ↗</a></footer>
 </body>
 </html>
