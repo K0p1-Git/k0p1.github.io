@@ -49,6 +49,8 @@ models, clearly identified as such.
 
 ## Editorial choices
 
+Use natural, complete sentences in prose. Avoid slogan-like sequences of short fragments separated by full stops. Short interface labels and deliberate teaching examples can remain concise.
+
 Do not use em dashes (Unicode U+2014). This writing preference applies to lesson
 copy, glossary definitions, accessible labels, code comments, and documentation.
 Use commas, colons, semicolons, parentheses, or separate sentences as appropriate.
