@@ -9,8 +9,7 @@
   --warning: var(--warn);
   --safe: var(--good);
   --blue: var(--accent);
-  --console-bg: #28352e;
-  --console-ink: #f0f4ef;
+
   font-size: 16px;
 }
 .lesson-page button {
