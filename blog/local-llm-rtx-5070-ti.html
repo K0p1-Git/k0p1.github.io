@@ -15,7 +15,7 @@
 <main class="reading post-reading" id="main-content">
 <a class="post-back" href="../blog.html">← All posts</a>
 <article>
-<header class="post-header"><h1>How I Pushed My RTX 5070 Ti From &lt;50 to 300 TPS on a Local LLM</h1><p class="post-author">By Jason</p></header>
+<header class="post-header"><h1>How I Pushed My RTX 5070 Ti From &lt;50 to 300 TPS on a Local LLM</h1><p class="post-author">By Jason &middot; <time datetime="2026-12-24">24 December 2026</time></p></header>
 <figure class="post-proof">
   <a href="../image/blog/local-llm/basalt.png" target="_blank" rel="noopener" aria-label="Open the full-size Basalt image"><img src="../image/blog/local-llm/basalt.png" width="435" height="264" alt="Basalt terminal screenshot with two pointing reaction faces." decoding="async" fetchpriority="high"></a>
 </figure>
@@ -35,10 +35,10 @@
 
 <p>I pulled these together from old logs and chats. Context limits, KV cache settings, available memory, and workloads all changed, so this is a record of my experiments rather than a controlled comparison. The entries marked “illustrative estimate” are placeholders where I don’t have measurements; the BeeLlama result is from memory.</p>
 
-<div class="post-table" role="region" aria-label="Output speed across local LLM setups; scroll horizontally for all columns" tabindex="0"><table><thead><tr><th scope="col">Stage</th><th scope="col">Model or setup</th><th scope="col">Output speed</th></tr></thead><tbody><tr><th scope="row">Ollama</th><td>Earlier local setup</td><td><strong>~20 TPS — illustrative estimate</strong></td></tr><tr><th scope="row">llama.cpp b9194</th><td>Qwen3.6-35B-A3B Abliterated Heretic, Q6_K</td><td><strong>~25 TPS — illustrative estimate</strong></td></tr><tr><th scope="row">llama.cpp b9194</th><td>Qwen3.6-35B-A3B Abliterated Heretic, Q4_K_M</td><td><strong>~30 TPS — illustrative estimate</strong></td></tr><tr><th scope="row">llama.cpp b10448</th><td>Huihui Qwen3.6-35B-A3B NVFP4</td><td>44.3 TPS; later chat records ~47–48 TPS</td></tr><tr><th scope="row">BeeLlama 0.4.3</th><td>Qwen3.8-27B IQ4_XS / Huihui Q3</td><td><strong>~50 TPS — recalled result</strong></td></tr><tr><th scope="row">Strata</th><td>Qwen3.8-Flash-Next Coder IQ1_M</td><td>29.7–57.3 TPS in recovered historical excerpts</td></tr><tr><th scope="row">Basalt, initial setup</th><td>Qwen4-35B-A3B Uncensored NVFP4</td><td>58 TPS</td></tr><tr><th scope="row">Basalt, early use</th><td>Qwen4-35B-A3B Uncensored NVFP4</td><td>~120 TPS</td></tr><tr><th scope="row">Basalt, later setup tests</th><td>Qwen4-35B-A3B Uncensored NVFP4</td><td>191.2 TPS; another run 206.4 TPS</td></tr><tr><th scope="row">Basalt, later usage</th><td>Qwen4-35B-A3B Uncensored NVFP4</td><td>300+ TPS on multiple requests</td></tr></tbody></table></div>
+<div class="post-table" role="region" aria-label="Output speed across local LLM setups; scroll horizontally for all columns" tabindex="0"><table><thead><tr><th scope="col">Stage</th><th scope="col">Model or setup</th><th scope="col">Output speed</th></tr></thead><tbody><tr><th scope="row">Ollama</th><td>Earlier local setup</td><td><strong>~20 TPS (illustrative estimate)</strong></td></tr><tr><th scope="row">llama.cpp b9194</th><td>Qwen3.6-35B-A3B Abliterated Heretic, Q6_K</td><td><strong>~25 TPS (illustrative estimate)</strong></td></tr><tr><th scope="row">llama.cpp b9194</th><td>Qwen3.6-35B-A3B Abliterated Heretic, Q4_K_M</td><td><strong>~30 TPS (illustrative estimate)</strong></td></tr><tr><th scope="row">llama.cpp b10448</th><td>Huihui Qwen3.6-35B-A3B NVFP4</td><td>44.3 TPS; later chat records ~47–48 TPS</td></tr><tr><th scope="row">BeeLlama 0.4.3</th><td>Qwen3.8-27B IQ4_XS / Huihui Q3</td><td><strong>~50 TPS (recalled result)</strong></td></tr><tr><th scope="row">Strata</th><td>Qwen3.8-Flash-Next Coder IQ1_M</td><td>29.7–57.3 TPS in recovered historical excerpts</td></tr><tr><th scope="row">Basalt, initial setup</th><td>Qwen4-35B-A3B Uncensored NVFP4</td><td>58 TPS</td></tr><tr><th scope="row">Basalt, early use</th><td>Qwen4-35B-A3B Uncensored NVFP4</td><td>~120 TPS</td></tr><tr><th scope="row">Basalt, later setup tests</th><td>Qwen4-35B-A3B Uncensored NVFP4</td><td>191.2 TPS; another run 206.4 TPS</td></tr><tr><th scope="row">Basalt, later usage</th><td>Qwen4-35B-A3B Uncensored NVFP4</td><td>300+ TPS on multiple requests</td></tr></tbody></table></div>
 
 <figure class="post-figure">
-  <a class="post-image-link" href="../image/blog/local-llm/01-output-rate-history.svg" target="_blank" rel="noopener" aria-label="How the output rate changed — open full size">
+  <a class="post-image-link" href="../image/blog/local-llm/01-output-rate-history.svg" target="_blank" rel="noopener" aria-label="How the output rate changed, open full size">
     <picture><source srcset="../image/blog/local-llm/01-output-rate-history.svg" type="image/svg+xml"><img src="../image/blog/local-llm/01-output-rate-history.png" width="2560" height="1480" alt="Historical output speeds across Ollama, llama.cpp, BeeLlama, Strata and Basalt, distinguishing illustrative estimates, recalled results, and recorded results." loading="lazy" decoding="async"></picture>
   </a>
   <figcaption><span>How the output rate changed</span><a href="../image/blog/local-llm/01-output-rate-history.svg" target="_blank" rel="noopener">View full size ↗</a></figcaption>
@@ -49,7 +49,7 @@
 <p>One of the first things that puzzled me was seeing llama.cpp use only about 6 GB of my 16 GB of VRAM. I had the card, so naturally I wanted to see whether using more of it would help. At the time, I was running Q4_K_M and Q6_K versions of Qwen3.6-35B-A3B, with some expert layers on the CPU. I started adjusting that split to see what my machine could handle.</p>
 
 <figure class="post-figure">
-  <a class="post-image-link" href="../image/blog/local-llm/02-memory-budget.svg" target="_blank" rel="noopener" aria-label="The GPU has to share its memory — open full size">
+  <a class="post-image-link" href="../image/blog/local-llm/02-memory-budget.svg" target="_blank" rel="noopener" aria-label="The GPU has to share its memory, open full size">
     <picture><source srcset="../image/blog/local-llm/02-memory-budget.svg" type="image/svg+xml"><img src="../image/blog/local-llm/02-memory-budget.png" width="2560" height="1128" alt="The RTX 5070 Ti memory budget: model weights, KV cache, and working space share 16 GB of VRAM, while CPU experts and other applications use system RAM." loading="lazy" decoding="async"></picture>
   </a>
   <figcaption><span>The GPU has to share its memory</span><a href="../image/blog/local-llm/02-memory-budget.svg" target="_blank" rel="noopener">View full size ↗</a></figcaption>
@@ -72,7 +72,7 @@
 <p>With Flash-Next, part of that large download is an <strong>n-gram lookup table</strong>, which supplies per-layer embeddings (PLE) for short token sequences. Strata can leave this table on an SSD and fetch the rows it needs, saving VRAM for the experts and context cache. So I didn’t need the entire download sitting on the GPU, but I did need the storage and memory setup to keep up with those reads. <a href="https://github.com/Niko1221/Strata/blob/main/docs/DETAILS.md#how-it-works">Strata’s memory layout</a></p>
 
 <figure class="post-figure">
-  <a class="post-image-link" href="../image/blog/local-llm/03-strata-memory-tiers.svg" target="_blank" rel="noopener" aria-label="Strata’s three memory tiers — open full size">
+  <a class="post-image-link" href="../image/blog/local-llm/03-strata-memory-tiers.svg" target="_blank" rel="noopener" aria-label="Strata’s three memory tiers, open full size">
     <picture><source srcset="../image/blog/local-llm/03-strata-memory-tiers.svg" type="image/svg+xml"><img src="../image/blog/local-llm/03-strata-memory-tiers.png" width="2560" height="1032" alt="Strata distributes frequently used experts and KV cache across GPU memory, other experts in system RAM, and the n-gram table and file-backed experts on SSD." loading="lazy" decoding="async"></picture>
   </a>
   <figcaption><span>Strata’s three memory tiers</span><a href="../image/blog/local-llm/03-strata-memory-tiers.svg" target="_blank" rel="noopener">View full size ↗</a></figcaption>
@@ -91,7 +91,7 @@
 <p>DFlash 2 proposes several upcoming tokens, and the main model then checks them together. If enough proposals are accepted, it can produce multiple output tokens per verification pass. The benefit varies with the task and how often the drafter gets it right. My old llama.cpp NVFP4 setup had drafting disabled because of memory constraints, so this was another change alongside the engine and model. <a href="https://github.com/jesdga95/basalt/blob/main/docs/models/qwen4-35b-a3b.md#drafting">Basalt’s drafting documentation</a></p>
 
 <figure class="post-figure">
-  <a class="post-image-link" href="../image/blog/local-llm/04-basalt-draft-verify.svg" target="_blank" rel="noopener" aria-label="Draft, verify, accept — open full size">
+  <a class="post-image-link" href="../image/blog/local-llm/04-basalt-draft-verify.svg" target="_blank" rel="noopener" aria-label="Draft, verify, accept, open full size">
     <picture><source srcset="../image/blog/local-llm/04-basalt-draft-verify.svg" type="image/svg+xml"><img src="../image/blog/local-llm/04-basalt-draft-verify.png" width="2560" height="1104" alt="A drafter proposes six tokens, the main model verifies the block, and the first four are accepted in this illustration." loading="lazy" decoding="async"></picture>
   </a>
   <figcaption><span>Draft, verify, accept</span><a href="../image/blog/local-llm/04-basalt-draft-verify.svg" target="_blank" rel="noopener">View full size ↗</a></figcaption>
@@ -110,7 +110,7 @@
 <p>Going from roughly 48 TPS to around <strong>300 TPS</strong> is about 6.25 times the output rate. That’s the improvement across my setups over time; I changed the model, engine, drafting method, and memory settings along the way. It doesn’t tell me how much of the gain came from Basalt alone.</p>
 
 <figure class="post-figure">
-  <a class="post-image-link" href="../image/blog/local-llm/05-output-rate-and-task-time.svg" target="_blank" rel="noopener" aria-label="The gain across my setups — open full size">
+  <a class="post-image-link" href="../image/blog/local-llm/05-output-rate-and-task-time.svg" target="_blank" rel="noopener" aria-label="The gain across my setups, open full size">
     <picture><source srcset="../image/blog/local-llm/05-output-rate-and-task-time.svg" type="image/svg+xml"><img src="../image/blog/local-llm/05-output-rate-and-task-time.png" width="2560" height="552" alt="An earlier observation of about 48 TPS compared with a current observation of about 300 TPS: 6.25 times the output rate across different models and settings." loading="lazy" decoding="async"></picture>
   </a>
   <figcaption><span>The gain across my setups</span><a href="../image/blog/local-llm/05-output-rate-and-task-time.svg" target="_blank" rel="noopener">View full size ↗</a></figcaption>
