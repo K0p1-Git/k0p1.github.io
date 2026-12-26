@@ -3,13 +3,9 @@
 .post-list li { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 24px 0; }
 .post-preview { display: block; }
 .post-card { display: grid; grid-template-columns: minmax(0, 1fr) 200px; align-items: center; gap: 28px; padding: 12px; margin: -12px; color: var(--ink); text-decoration: none; border-radius: 3px; transition: padding .18s ease, background-color .18s ease; }
-.post-card:focus-visible { padding-left: 18px; padding-right: 6px; background: var(--soft); }
-.post-card:focus-visible h2 { color: var(--accent); }
+.post-card:is(:hover, :focus-visible) { padding-left: 18px; padding-right: 6px; background: var(--soft); color: var(--accent); }
+.post-card:is(:hover, :focus-visible) h2 { color: var(--accent); }
 .post-date { display: block; font-size: .8rem; color: var(--muted); margin-bottom: 8px; }
-@media (hover: hover) {
-  .post-card:hover { padding-left: 18px; padding-right: 6px; background: var(--soft); }
-  .post-card:hover h2 { color: var(--accent); }
-}
 .post-summary { min-width: 0; }
 .post-thumbnail { display: block; }
 .post-thumbnail img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 4px; }
