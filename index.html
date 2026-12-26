@@ -3,43 +3,37 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Coffee, security research, CTF, and hands-on lessons in AI, web development, web security, and networking.">
+  <meta name="description" content="Jason, also known as K0P1: security research, youth cybersecurity teaching, lesson materials, and writing on cybersecurity, AI, and local LLMs.">
   <title>Home | K0P1</title>
   <script src="theme.js"></script>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="blog.css?v=612c548ada">
+  <link rel="stylesheet" href="home.css?v=a9b16cd69a">
 </head>
-<body class="">
+<body class="home-page">
 <a class="skip-link" href="#main-content">Skip to content</a>
 <header class="site-header"><a class="site-name" href="index.html">K0P1</a><nav class="site-nav" aria-label="Main navigation"><a href="index.html" aria-current="page">Home</a><a href="learn-index.html">Learn</a><a href="blog.html">Blog</a><a href="about.html">About</a></nav><button class="theme-toggle" type="button" aria-label="Switch to light mode" title="Switch to light mode" hidden></button></header>
 <main class="reading" id="main-content">
-  <h1>Welcome to K0P1.com</h1>
-  <p class="lead">Coffee, security research, and CTF.</p>
-  <p>I’m Jason. This is where I share what I’m learning.</p>
-  <section class="text-section" aria-labelledby="learn-heading">
-    <h2 id="learn-heading">Lesson materials</h2>
-    <p>These are supplementary lesson materials I put together for my students, with explanations, code, and interactive examples to support what we cover in class.</p>
-    <p>Feel free to use them for your own learning or teaching.</p>
-    <ul class="plain-list">
-      <li><a href="ai/index.html">AI &amp; LLM Fundamentals</a><br><span>Fourteen interactive chapters about the models, tools, and systems behind AI.</span></li>
-      <li><a href="html-basics.html">Web development</a><br><span>HTML, CSS, JavaScript, and making things respond.</span></li>
-      <li><a href="sql-injection.html">Web security</a><br><span>SQL injection, cross-site scripting, and safer applications.</span></li>
-      <li><a href="packet-walkthrough.html">Networking</a><br><span>Follow a packet from your device to the internet and back.</span></li>
-    </ul>
-    <p><a href="learn-index.html">Browse all lesson materials →</a></p>
+  <section class="home-intro" aria-labelledby="home-heading">
+    <div><h1 id="home-heading">Welcome to K0P1.com</h1><p>I’m Jason, also known as K0P1 from my more active CTF days. I’m a security researcher and youth cybersecurity instructor who enjoys figuring out how and why things work. I share what I learn here through long-form yap on the blog and structured lesson materials for anyone keen to learn.</p><p class="home-contact">Feel free to reach out on <a href="https://www.linkedin.com/in/jasonkkf/">LinkedIn</a> to connect or chat about opportunities.</p><a class="home-about" href="about.html">More about me</a></div>
+    <img class="home-portrait" src="image/profile.jpg" width="84" height="84" alt="Jason">
   </section>
-  <section class="text-section" aria-labelledby="elsewhere-heading">
-    <h2 id="elsewhere-heading">Elsewhere</h2>
-    <p>You can find my work on <a href="https://github.com/K0p1-Git">GitHub</a>, connect on <a href="https://www.linkedin.com/in/jasonkkf/">LinkedIn</a>, or <a href="about.html">read a little about me</a>.</p>
+  <section class="home-materials" aria-labelledby="materials-heading">
+    <div class="home-section-heading"><h2 id="materials-heading">Lesson materials</h2><a href="learn-index.html">Browse all materials</a></div>
+    <ul class="home-lessons"><li><a class="home-lesson" href="git.html"><strong>Git from the command line</strong><span>Practise staging, commits, branches, and remotes.</span><span class="home-row-arrow" aria-hidden="true">→</span></a></li><li><a class="home-lesson" href="ai/index.html"><strong>AI &amp; LLM Fundamentals</strong><span>Explore fourteen interactive chapters about AI and LLMs.</span><span class="home-row-arrow" aria-hidden="true">→</span></a></li><li><a class="home-lesson" href="learn-index.html?topic=web-development"><strong>Web development</strong><span>Learn HTML, CSS, JavaScript, and browser interaction.</span><span class="home-row-arrow" aria-hidden="true">→</span></a></li><li><a class="home-lesson" href="learn-index.html?topic=web-security"><strong>Web security</strong><span>Try examples of SQL injection and cross-site scripting.</span><span class="home-row-arrow" aria-hidden="true">→</span></a></li><li><a class="home-lesson" href="packet-walkthrough.html"><strong>Networking</strong><span>Follow a packet through devices and networks.</span><span class="home-row-arrow" aria-hidden="true">→</span></a></li></ul>
+    <p class="home-reuse">Feel free to use these for your own learning or teaching.</p>
   </section>
-  <section class="text-section" aria-labelledby="latest-post-heading">
-    <h2 id="latest-post-heading">Latest post</h2>
-    <p><a href="blog/local-llm-rtx-5070-ti.html">How I Pushed My RTX 5070 Ti From &lt;50 to 300 TPS on a Local LLM</a></p>
+  <section class="home-latest" aria-labelledby="latest-post-heading">
+    <div class="home-section-heading"><h2 id="latest-post-heading">Latest post</h2><a href="blog.html">All posts</a></div>
+    <article class="home-post"><a class="post-card" href="blog/local-llm-rtx-5070-ti.html">
+      <div class="post-summary"><time class="post-date" datetime="2026-12-24">24 December 2026</time><h3>How I Pushed My RTX 5070 Ti From &lt;50 to 300 TPS on a Local LLM</h3><span class="post-read">Read post →</span></div>
+      <span class="post-thumbnail"><img src="image/blog/local-llm/basalt.png" width="435" height="264" alt="Basalt terminal screenshot with two pointing reaction faces."></span>
+    </a></article>
   </section>
-  <div class="duck-note"><pre aria-hidden="true">  __
+</main>
+<footer class="site-footer"><div class="home-signature"><span>K0P1</span><pre class="home-duck" role="img" aria-label="A small ASCII duck">  __
 &lt;(o )___
  ( ._&gt;  )
-  `---'</pre><span>The duck’s still here.<br>Just taking a breather.</span></div>
-</main>
-<footer class="site-footer"><span>K0P1</span><nav class="footer-socials icon-links" aria-label="Social links"><a class="social-icon" href="https://github.com/K0p1-Git" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8.5 20.5v-3.1c-3.3.5-4.2-1.3-4.8-2.4-.4-.7-.9-1.1-1.4-1.3M15.5 21v-3.8c0-1.1-.4-1.9-1-2.4 3.5-.4 5.7-1.8 5.7-5.3 0-1.3-.4-2.4-1.3-3.3.2-.8.2-1.9-.3-3.1-1.3 0-2.5.6-3.6 1.3a13 13 0 0 0-6 0C7.9 3.7 6.7 3.1 5.4 3.1c-.5 1.2-.5 2.3-.3 3.1-.9.9-1.3 2-1.3 3.3 0 3.5 2.2 4.9 5.7 5.3-.6.5-1 1.3-1 2.4V21"/></svg></a><a class="social-icon" href="https://www.linkedin.com/in/jasonkkf/" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7.5 10v7M11.5 17v-7m0 3a3 3 0 0 1 6 0v4"/><circle cx="7.5" cy="7" r=".8" fill="currentColor" stroke="none"/></svg></a></nav></footer>
+  `---'</pre></div><nav class="footer-socials icon-links" aria-label="Social links"><a class="social-icon" href="https://github.com/K0p1-Git" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8.5 20.5v-3.1c-3.3.5-4.2-1.3-4.8-2.4-.4-.7-.9-1.1-1.4-1.3M15.5 21v-3.8c0-1.1-.4-1.9-1-2.4 3.5-.4 5.7-1.8 5.7-5.3 0-1.3-.4-2.4-1.3-3.3.2-.8.2-1.9-.3-3.1-1.3 0-2.5.6-3.6 1.3a13 13 0 0 0-6 0C7.9 3.7 6.7 3.1 5.4 3.1c-.5 1.2-.5 2.3-.3 3.1-.9.9-1.3 2-1.3 3.3 0 3.5 2.2 4.9 5.7 5.3-.6.5-1 1.3-1 2.4V21"/></svg></a><a class="social-icon" href="https://www.linkedin.com/in/jasonkkf/" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7.5 10v7M11.5 17v-7m0 3a3 3 0 0 1 6 0v4"/><circle cx="7.5" cy="7" r=".8" fill="currentColor" stroke="none"/></svg></a></nav></footer>
 </body>
 </html>

@@ -1,0 +1,55 @@
+/* Homepage layout, using the shared theme and article preview components. */
+.home-page .reading { padding-top: 42px; padding-bottom: 0; }
+.home-intro { display: grid; grid-template-columns: minmax(0, 1fr) 84px; align-items: center; gap: 28px; }
+.home-intro h1 { font-size: clamp(1.9rem, 4vw, 2.5rem); margin-bottom: 16px; }
+.home-intro p { max-width: 63ch; margin-bottom: 12px; font-size: 1.05rem; }
+.home-about { font-size: .85rem; }
+.home-portrait { display: block; width: 84px; height: 84px; object-fit: cover; border-radius: 50%; }
+.home-materials { margin-top: 42px; }
+.home-section-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; margin-bottom: 18px; }
+.home-section-heading h2 { font-size: 1.3rem; margin: 0; }
+.home-section-heading > a { font-size: .8rem; flex-shrink: 0; }
+.home-lessons { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
+.home-lessons li { margin: 0; border-bottom: 1px solid var(--line); }
+.home-lesson { display: grid; grid-template-columns: minmax(0, 205px) minmax(0, 1fr) 16px; align-items: center; gap: 16px; padding: 15px 8px; color: var(--ink); text-decoration: none; transition: padding .18s ease, background-color .18s ease; }
+.home-lesson strong { font-size: .95rem; font-weight: 600; line-height: 1.5; }
+.home-lesson > span:not(.home-row-arrow) { font-size: .875rem; color: var(--muted); line-height: 1.6; }
+.home-row-arrow { color: var(--accent); font-size: .9rem; }
+.home-lesson:focus-visible { padding-left: 14px; padding-right: 2px; background: var(--soft); color: var(--accent); }
+@media (any-hover: hover) {
+  .home-lesson:hover { padding-left: 14px; padding-right: 2px; background: var(--soft); color: var(--accent); }
+  .home-post .post-card:hover h3 { color: var(--accent); }
+}
+.home-reuse { font-size: .85rem; color: var(--muted); margin: 14px 0 0; }
+.home-latest { margin-top: 38px; }
+.home-post { padding: 20px 0 24px; border-block: 1px solid var(--line); }
+.home-post .post-card { grid-template-columns: minmax(0, 1fr) 160px; gap: 24px; }
+.home-post h3 { font-size: 1.2rem; line-height: 1.45; margin: 0 0 14px; }
+.home-post .post-card:focus-visible h3 { color: var(--accent); }
+.home-page .site-footer { margin-top: 28px; padding-block: 18px 24px; }
+.home-signature { display: flex; align-items: center; gap: 24px; }
+.home-duck { margin: 0; padding: 0; background: transparent; color: var(--muted); font-size: .56rem; line-height: 1.1; }
+@media (max-width: 600px) {
+  .home-page .reading { padding-top: 30px; }
+  .home-intro { grid-template-columns: minmax(0, 1fr) 60px; align-items: start; gap: 16px; }
+  .home-intro > div { display: contents; }
+  .home-intro h1 { grid-column: 1; margin: 0; font-size: 1.9rem; text-wrap: balance; }
+  .home-portrait { grid-column: 2; grid-row: 1; width: 60px; height: 60px; margin-top: 2px; }
+  .home-intro p { grid-column: 1 / -1; margin: 0; }
+  .home-about { grid-column: 1 / -1; justify-self: start; }
+  .home-materials { margin-top: 30px; }
+  .home-section-heading { flex-wrap: wrap; gap: 8px 14px; margin-bottom: 16px; }
+  .home-section-heading h2 { font-size: 1.2rem; }
+  .home-section-heading > a { font-size: .78rem; }
+  .home-lesson { grid-template-columns: minmax(0, 1fr) 16px; gap: 4px 12px; padding: 12px 6px; }
+  .home-lesson strong { grid-column: 1; font-size: .95rem; }
+  .home-lesson > span:not(.home-row-arrow) { grid-column: 1; font-size: .82rem; }
+  .home-row-arrow { grid-column: 2; grid-row: 1 / span 2; }
+  .home-lesson:is(:hover, :focus-visible) { padding-left: 6px; padding-right: 6px; }
+  .home-latest { margin-top: 30px; }
+}
+@media (max-width: 520px) {
+  .home-post .post-card { grid-template-columns: minmax(0, 1fr) 88px; gap: 14px 16px; }
+  .home-post h3 { grid-column: 1 / -1; grid-row: 2; margin: 0; font-size: 1.16rem; line-height: 1.45; overflow-wrap: anywhere; }
+}
+@media (prefers-reduced-motion: reduce) { .home-lesson { transition: none; } }
