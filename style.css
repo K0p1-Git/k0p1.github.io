@@ -43,30 +43,30 @@
 }
 :root[data-theme="light"] {
   color-scheme: light;
-  --paper: #faf9f6;
-  --panel: #fff;
-  --ink: #454545;
-  --muted: #686860;
-  --line: #dcdcd3;
-  --accent: #17675d;
-  --accent-dark: #104d45;
-  --soft: #edf3ef;
+  --paper: #ffffff;
+  --panel: #ffffff;
+  --ink: #303640;
+  --muted: #596170;
+  --line: #dce1e9;
+  --accent: #315ea8;
+  --accent-dark: #24467e;
+  --soft: #edf3ff;
   --good: #216443;
   --bad: #a12e2e;
   --warn: #81581a;
-  --code-bg: #f1f0eb;
-  --code-ink: #333b37;
+  --code-bg: #f3f5f9;
+  --code-ink: #2d3645;
   --shadow: none;
-  --heading: #30352f;
-  --surface: #fdfdfb;
-  --surface-soft: #f3f4ee;
-  --control-line: #b8c9be;
-  --control-hover: #dce9df;
-  --input-bg: #fff;
-  --input-line: #bdbfb5;
-  --button-bg: #17675d;
-  --button-hover: #104d45;
-  --button-ink: #fff;
+  --heading: #202631;
+  --surface: #ffffff;
+  --surface-soft: #f5f7fb;
+  --control-line: #b6c4db;
+  --control-hover: #e1eaff;
+  --input-bg: #ffffff;
+  --input-line: #a8b4c6;
+  --button-bg: #354b72;
+  --button-hover: #405b88;
+  --button-ink: #ffffff;
   --good-bg: #edf5ed;
   --good-line: #b8c9be;
   --bad-bg: #fdf0ed;
@@ -75,12 +75,12 @@
   --warn-line: #d7cbb1;
   --syntax: #23566e;
   --literal: #6e4c83;
-  --terminal-ink: #167044;
-  --terminal-bg: #edf4ec;
-  --terminal-line: #d3e1d1;
+  --terminal-ink: #315ea8;
+  --terminal-bg: #edf3ff;
+  --terminal-line: #cddbf3;
   --success-fill: #216443;
-  --console-bg: #28352e;
-  --console-ink: #f0f4ef;
+  --console-bg: #202225;
+  --console-ink: #f0f2f6;
   --danger-fill: #a12e2e;
 }
 * { box-sizing: border-box; }
@@ -206,3 +206,12 @@ input, select, textarea { max-width: 100%; min-width: 0; padding: .55em .65em; b
   .site-header, .site-footer, .skip-link { display: none; }
   .reading { width: 100%; padding: 0; }
 }
+
+/* Accessible icon links for the About page and shared footer. */
+.icon-links { display: flex; align-items: center; gap: 6px; }
+.site-footer { align-items: center; }
+.site-footer .footer-socials { margin-right: -10px; }
+.social-links.icon-links { margin-top: 18px; gap: 6px; margin-left: -10px; }
+.icon-links .social-icon { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; width: 44px; height: 44px; color: var(--muted); text-decoration: none; border-radius: 3px; }
+.icon-links .social-icon:hover { color: var(--accent); background: var(--soft); }
+.icon-links .social-icon svg { display: block; width: 23px; height: 23px; }

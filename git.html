@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Learn Git from the command line with explanations, copyable commands, a staging-area practice repository, and a searchable command reference.">
+  <title>Git from the command line | K0P1</title>
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="lessons.css">
+  <link rel="stylesheet" href="git.css">
+  <script src="git.js" defer></script>
+</head>
+<body class="lesson-page dev-lesson git-lesson">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header wide"><a class="site-name" href="index.html">K0P1</a><nav class="site-nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="learn-index.html" aria-current="page">Learn</a><a href="blog.html">Blog</a><a href="about.html">About</a></nav><button class="theme-toggle" type="button" aria-label="Switch to light mode" title="Switch to light mode" hidden></button></header>
+<header class="lesson-hero"><div class="wrap hero"><div><a class="git-back" href="learn-index.html">Teaching Materials</a><h1>Git from the command line</h1><p>Learn how to track changes, work on branches, and share a repository. Follow the commands in your own terminal, or try the staging-area exercise below.</p><div class="git-hero-links"><a href="#start">Start the lesson</a><a href="#practice">Try the practice repo</a><a href="#reference">Find a command</a><a href="files/git-command-cheatsheet.pdf" download aria-label="Download Git command cheatsheet (PDF, 2 pages)">Download Cheatsheet</a></div></div><aside class="hero-box"><strong>Before you start</strong><p>You only need Git, a terminal, and a text editor for the local exercises. A GitHub account is useful when you reach remotes.</p><p>Examples use <code>main</code> and current Git commands, including <code>switch</code> and <code>restore</code>.</p></aside></div></header>
+<nav class="section-nav" aria-label="Lesson sections"><div class="wrap nav-inner"><a href="#start">Set up</a><a href="#save">Stage &amp; commit</a><a href="#practice">Practice</a><a href="#inspect">Diff &amp; history</a><a href="#ignore">Ignore files</a><a href="#branches">Branches</a><a href="#merge">Merges</a><a href="#remotes">Remotes</a><a href="#sync">Sync</a><a href="#undo">Undo</a><a href="#stash-tags">Stash &amp; tags</a><a href="#workflow">Team workflow</a><a href="#reference">Reference</a></div></nav>
+<main class="wrap" id="main-content">
+<div class="git-reading-note"><p><strong>How to use the commands:</strong> run one line at a time. Lines beginning with <code>#</code> are explanations. Where the lesson asks you to edit a file, save it in your editor before running the next command.</p></div>
+<section class="lesson" id="start">
+  <div class="lesson-title"><span class="number">01</span><div><h2>Set up your first repository</h2><p>Git records versions of a project on your computer. GitHub is one place to host and share a Git repository.</p></div></div>
+  <div class="lesson-grid">
+    <div class="pane"><h3>Example</h3><p>Install a current version of <a href="https://git-scm.com/downloads">Git</a>, then open a terminal. Git Bash, PowerShell, Terminal on macOS, and a Linux shell can all run these Git commands.</p><p>Replace the example name and email with your own. Then create a repository called <code>git-practice</code>.</p></div>
+    <div class="pane"><h3>Code</h3><div class="git-code"><button type="button" class="copy-button" aria-label="Copy commands" hidden>Copy</button><pre tabindex="0"><code>git --version
+git config --global user.name "Your Name"
+git config --global user.email "you@example.com"
+git init -b main git-practice
+cd git-practice
+git status</code></pre></div></div>
+    <div class="pane"><h3>Notes</h3><ul class="notes"><li><code>--global</code> sets a default for your user account. Leave it out to configure only the current repository.</li><li>The name and email become part of your commits. Use a verified GitHub email or your GitHub-provided private email if you want commits associated with your account.</li><li><code>main</code> is a branch name we choose here. Existing projects may use a different name.</li><li>Run later commands from inside the repository. Git stores its history and settings in the hidden <code>.git</code> directory.</li></ul></div>
+  </div>
+</section>
+<section class="lesson" id="save">
+  <div class="lesson-title"><span class="number">02</span><div><h2>Stage and commit a change</h2><p>Editing a file, staging its contents, and recording a commit are three separate actions.</p></div></div>
+  <div class="lesson-grid">
+    <div class="pane"><h3>Example</h3><p>Create a file named <code>README.md</code> in your editor and save it with this content:</p><pre tabindex="0"><code># Git practice
+
+I am learning to track changes.</code></pre><p>Stage the file and commit it. A commit is a saved snapshot with a message and a link to its parent history.</p></div>
+    <div class="pane"><h3>Code</h3><div class="git-code"><button type="button" class="copy-button" aria-label="Copy commands" hidden>Copy</button><pre tabindex="0"><code>git status
+git add README.md
+git diff --staged
+git commit -m "Add project introduction"
+git status</code></pre></div></div>
+    <div class="pane"><h3>Notes</h3><ul class="notes"><li>The working tree contains the files you edit. The staging area, also called the index, holds the contents chosen for the next commit.</li><li><code>git add</code> captures the file as it is now. If you edit it again, run <code>git add</code> again to include the newer edit.</li><li><code>git add .</code> stages changes under your current directory. Check what you are including before committing.</li><li>A commit stays local until you push it. A useful message explains what the change does.</li></ul></div>
+  </div>
+</section>
+<section class="lesson git-lab" id="practice" aria-labelledby="practice-title">
+  <div class="lesson-title"><span class="number">03</span><div><h2 id="practice-title">Try the staging area</h2><p>Follow one file through an edit, a staged snapshot, and a commit. This practice repository runs in the page.</p></div></div>
+  <noscript><p class="git-noscript">Enable JavaScript to use the practice repository. All command explanations and the reference below are still available.</p></noscript>
+  <div id="git-practice" hidden>
+    <div class="git-snapshots">
+      <div class="git-snapshot"><div class="git-snapshot-heading"><h3>Working file</h3><span id="work-state"></span></div><label for="work-file">Edit README.md</label><textarea id="work-file" rows="6" spellcheck="false" maxlength="3000"></textarea><p>Edit this file before or after staging.</p></div>
+      <div class="git-snapshot"><div class="git-snapshot-heading"><h3>Staging area</h3><span id="index-state"></span></div><p class="git-file-label">README.md at the last <code>git add</code></p><pre tabindex="0" id="index-file"></pre><p><code>git add README.md</code> copies the working file here.</p></div>
+      <div class="git-snapshot"><div class="git-snapshot-heading"><h3>Latest commit</h3><span id="head-state"></span></div><p class="git-file-label" id="head-message"></p><pre tabindex="0" id="head-file"></pre><p><code>git commit</code> records the staged contents here.</p></div>
+    </div>
+    <div class="git-lab-body">
+      <div class="git-terminal"><h3>Practice terminal</h3><p>Type a supported command, or use a shortcut. Try editing the file again after staging it.</p><div id="terminal-output" class="git-terminal-output" role="region" aria-label="Command output" tabindex="0"><pre id="terminal-text"></pre></div><form id="command-form"><label for="git-command">Git command</label><div class="git-command-row"><span aria-hidden="true">$</span><input id="git-command" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="250" value="git status"><button type="submit">Run</button></div></form><p class="git-feedback" id="command-feedback" role="status" aria-live="polite"></p></div>
+      <aside class="git-practice-controls" aria-labelledby="guide-title"><h3 id="guide-title">Follow the change</h3><div class="git-guide"><p class="git-step-label" id="guide-position"></p><h4 id="guide-heading"></h4><p id="guide-description"></p></div><div class="git-shortcuts"><button type="button" data-run="git status">Check status</button><button type="button" data-run="git add README.md">Stage file</button><button type="button" data-run="git diff">View unstaged diff</button><button type="button" data-run="git diff --staged">View staged diff</button><button type="button" data-run='git commit -m "Update project introduction"'>Commit staged file</button><button type="button" data-run="git log --oneline">View history</button></div><div class="git-guide-nav"><button type="button" id="guide-back">Back</button><button type="button" id="guide-next">Next step</button></div><button type="button" class="git-reset" id="practice-reset">Reset practice</button><details><summary>Supported commands</summary><p><code>status</code> (also <code>--short</code>), <code>add README.md</code> (or <code>.</code>), <code>diff</code> (also <code>--staged</code> or <code>HEAD</code>), <code>commit -m "message"</code>, <code>log --oneline</code>, <code>show HEAD</code>, <code>restore --staged README.md</code>, and <code>restore README.md</code>. Prefix each with <code>git</code>.</p></details></aside>
+    </div>
+  </div>
+</section>
+<section class="lesson" id="inspect">
+  <div class="lesson-title"><span class="number">04</span><div><h2>Inspect changes and history</h2><p>Read the difference before you save it, then use commit IDs to inspect earlier versions.</p></div></div>
+  <div class="lesson-grid">
+    <div class="pane"><h3>Example</h3><p>After changing <code>README.md</code>, compare it with the staged copy. After staging, compare the index with the latest commit instead.</p><dl class="git-definitions"><dt><code>HEAD</code></dt><dd>The current commit, normally the tip of your checked-out branch.</dd><dt>Commit ID</dt><dd>A hash identifying a commit. Commands often accept a unique short prefix shown by the log.</dd></dl><p>If a long result opens in a pager, press <kbd>q</kbd> to return to your terminal.</p></div>
+    <div class="pane"><h3>Code</h3><div class="git-code"><button type="button" class="copy-button" aria-label="Copy commands" hidden>Copy</button><pre tabindex="0"><code># Working file compared with staging
+git diff
+
+# Staging compared with the latest commit
+git diff --staged
+
+# All tracked edits compared with HEAD
+git diff HEAD
+
+git log --oneline --graph --decorate --all
+git show HEAD
+git show HEAD:README.md</code></pre></div></div>
+    <div class="pane"><h3>Notes</h3><ul class="notes"><li>In a diff, <code>+</code> marks added lines and <code>-</code> marks removed lines. These are output markers, not commands to type.</li><li>A plain <code>git diff</code> can be empty even when you have staged changes.</li><li>Untracked file contents do not appear in these diffs until staged.</li><li><code>git show HEAD</code> shows the latest commit and its change. <code>git show HEAD:README.md</code> reads that file from the commit without changing your working file.</li><li><code>git log -- README.md</code> limits history to a path. <code>git blame README.md</code> identifies the last commit that changed each line.</li></ul></div>
+  </div>
+</section>
+<section class="lesson" id="ignore">
+  <div class="lesson-title"><span class="number">05</span><div><h2>Choose what belongs in the repository</h2><p>Ignore generated files and keep secrets out of your commits.</p></div></div>
+  <div class="lesson-grid">
+    <div class="pane"><h3>Example</h3><p>Create a <code>.gitignore</code> file with patterns for files that should stay local. For example:</p><pre tabindex="0"><code>.env
+node_modules/
+build/
+*.log</code></pre><p>If a file was already tracked, adding its name to <code>.gitignore</code> does not stop tracking it.</p></div>
+    <div class="pane"><h3>Code</h3><div class="git-code"><button type="button" class="copy-button" aria-label="Copy commands" hidden>Copy</button><pre tabindex="0"><code>git add .gitignore
+git commit -m "Ignore local and generated files"
+
+# If .env was already tracked:
+git rm --cached .env
+git commit -m "Stop tracking local environment file"
+
+# Other tracked-file operations:
+git mv old-name.md new-name.md
+git rm obsolete.md</code></pre></div></div>
+    <div class="pane"><h3>Notes</h3><ul class="notes"><li><code>git rm --cached</code> removes a path from the index while leaving the working file in place.</li><li>Stopping tracking does not erase earlier commits. If a secret was committed, revoke or rotate it and follow the project’s process for removing it from history.</li><li><code>git rm</code> removes the working file and stages its deletion.</li><li><code>git mv</code> moves the file and stages the change. You still need to commit.</li></ul></div>
+  </div>
+</section>
+<section class="lesson" id="branches">
+  <div class="lesson-title"><span class="number">06</span><div><h2>Work on a branch</h2><p>A branch names a line of work, so you can make a change without moving main forward.</p></div></div>
+  <div class="lesson-grid">
+    <div class="pane"><h3>Example</h3><p>Start from a clean working tree. Create a branch for a new introduction, edit and save <code>README.md</code>, then commit on that branch.</p><p>Switching back to <code>main</code> checks out the version recorded there. The branch you created still points to your new commit.</p><p>A branch is a movable reference to a commit, rather than a second project folder.</p></div>
+    <div class="pane"><h3>Code</h3><div class="git-code"><button type="button" class="copy-button" aria-label="Copy commands" hidden>Copy</button><pre tabindex="0"><code>git status
+git switch -c improve-intro
+
+# Edit and save README.md, then:
+git add README.md
+git commit -m "Explain the practice project"
+git branch
+git switch main
+git log --oneline --graph --decorate --all</code></pre></div></div>
+    <div class="pane"><h3>Notes</h3><ul class="notes"><li><code>git switch -c name</code> creates and switches to a branch. <code>git switch name</code> switches to an existing one.</li><li><code>git branch name</code> only creates the branch. It does not switch to it.</li><li>Commit or stash your changes before switching. Uncommitted edits may carry across if compatible; Git refuses a switch that would overwrite them.</li><li>Older tutorials use <code>git checkout -b name</code> and <code>git checkout name</code> for these same tasks.</li></ul></div>
+  </div>
+</section>
+<section class="lesson" id="merge">
+  <div class="lesson-title"><span class="number">07</span><div><h2>Merge work and resolve conflicts</h2><p>Merging brings another branch’s work into the branch you currently have checked out.</p></div></div>
+  <div class="lesson-grid">
+    <div class="pane"><h3>Example</h3><p>On <code>main</code>, merge <code>improve-intro</code>. If main has not moved, Git can fast-forward its branch pointer. If both branches have new commits, Git may create a merge commit.</p><p>A conflict occurs when Git cannot combine edits automatically. Open each conflicted file and choose the final content. Remove the marker lines:</p><pre tabindex="0"><code>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
+Our introduction
+&#61;&#61;&#61;&#61;&#61;&#61;&#61;
+The other introduction
+&gt;&gt;&gt;&gt;&gt;&gt;&gt; improve-intro</code></pre></div>
+    <div class="pane"><h3>Code</h3><div class="git-code"><button type="button" class="copy-button" aria-label="Copy commands" hidden>Copy</button><pre tabindex="0"><code>git switch main
+git merge improve-intro
+
+# Only if Git reports a conflict:
+git status
+# Edit the conflicted file and save it.
+git add README.md
+git commit -m "Merge introduction changes"
+
+# After a successful merge:
+git branch -d improve-intro</code></pre></div></div>
+    <div class="pane"><h3>Notes</h3><ul class="notes"><li>The destination is your current branch. <code>git merge improve-intro</code> does not switch branches for you.</li><li>Run your checks after resolving a conflict. A file can be syntactically valid and still contain the wrong combined behavior.</li><li>To cancel an in-progress merge, use <code>git merge --abort</code>. Begin with a clean working tree so your earlier work is easier to preserve.</li><li><code>git branch -d</code> checks that the branch is merged into its upstream, or into HEAD if it has no upstream. It deletes only the local branch name.</li></ul></div>
+  </div>
+</section>
+<section class="lesson" id="remotes">
+  <div class="lesson-title"><span class="number">08</span><div><h2>Connect to a remote repository</h2><p>A remote is a named address for another repository. The conventional name origin has no special powers.</p></div></div>
+  <div class="lesson-grid">
+    <div class="pane"><h3>Example</h3><p>Choose one starting point:</p><ul><li><strong>Existing remote project:</strong> clone it to get its files and Git history in a new folder.</li><li><strong>Existing local project:</strong> add the URL of an empty remote repository, then push your branch.</li></ul><p>Replace <code>YOUR-USER</code> with the account or organization. The remote repository must already exist and you need permission to write to it.</p></div>
+    <div class="pane"><h3>Code</h3><div class="git-code"><button type="button" class="copy-button" aria-label="Copy commands" hidden>Copy</button><pre tabindex="0"><code># Option A: clone an existing repository
+git clone https://github.com/YOUR-USER/git-practice.git
+cd git-practice
+git remote -v
+
+# Option B: from an existing local repository
+git remote add origin https://github.com/YOUR-USER/git-practice.git
+git push -u origin main</code></pre></div></div>
+    <div class="pane"><h3>Notes</h3><ul class="notes"><li>Cloning usually sets up <code>origin</code> and a tracking relationship for the checked-out branch.</li><li><code>-u</code> sets the upstream for your local branch. Later, <code>git push</code> can use that relationship.</li><li>For GitHub over HTTPS, use its supported credential flow or a token. Your GitHub account password is not a Git credential. SSH URLs use an SSH key instead.</li><li>A GitHub fork is a hosted copy. <code>git clone</code> makes a local copy. Creating a repository, fork, or pull request is a hosting-service action, not a built-in Git command.</li></ul></div>
+  </div>
+</section>
+<section class="lesson" id="sync">
+  <div class="lesson-title"><span class="number">09</span><div><h2>Fetch, pull, and push</h2><p>Fetching downloads history. Pulling also integrates it. Pushing publishes your local commits.</p></div></div>
+  <div class="lesson-grid">
+    <div class="pane"><h3>Example</h3><p>Suppose a teammate has pushed to <code>main</code>. Fetch first to update <code>origin/main</code>, your local record of the remote branch.</p><p>Inspect what arrived, then fast-forward your own main. <code>git pull --ff-only</code> refuses to integrate divergent histories, so it will stop if both sides have different new commits.</p><p>If a push is rejected because the remote moved, fetch and inspect the difference. Merge or rebase according to your project’s workflow before pushing again.</p></div>
+    <div class="pane"><h3>Code</h3><div class="git-code"><button type="button" class="copy-button" aria-label="Copy commands" hidden>Copy</button><pre tabindex="0"><code>git switch main
+git status
+git fetch origin
+git log --oneline main..origin/main
+git diff main..origin/main
+git pull --ff-only origin main
+
+# After making local commits:
+git push
+
+# Publish a new feature branch:
+git push -u origin improve-intro</code></pre></div></div>
+    <div class="pane"><h3>Notes</h3><ul class="notes"><li><code>git fetch</code> does not merge into your current branch or change your working files.</li><li><code>origin/main</code> reflects the last fetch. It is not a live view of the server.</li><li><code>git pull</code> fetches and then integrates according to its options and configuration. <code>--ff-only</code> makes the intended behavior explicit.</li><li>Pushing sends commits, not uncommitted or staged-only edits.</li><li>For a fork workflow, you can add the original repository as another remote named <code>upstream</code>. This name is separate from a branch’s upstream tracking setting.</li></ul></div>
+  </div>
+</section>
+<section class="lesson" id="undo">
+  <div class="lesson-title"><span class="number">10</span><div><h2>Undo the right layer</h2><p>First decide whether you want to change the staging area, discard a working edit, or reverse a commit.</p></div></div>
+  <div class="lesson-grid">
+    <div class="pane"><h3>Example</h3><dl class="git-definitions"><dt>Staged the wrong file?</dt><dd>Unstage it. Your working edits stay available.</dd><dt>Want to discard an unstaged edit?</dt><dd>Restore the working file from the index. That replaces its current contents.</dd><dt>Need to reverse a shared commit?</dt><dd>Revert creates a new commit that reverses its change and preserves the existing history.</dd></dl><p>Run <code>git status</code> and inspect the relevant diff before choosing an undo command.</p></div>
+    <div class="pane"><h3>Code</h3><div class="git-code"><button type="button" class="copy-button" aria-label="Copy commands" hidden>Copy</button><pre tabindex="0"><code># Unstage, keeping the working edits
+git restore --staged README.md
+
+# Discard unstaged edits in this file
+git restore README.md
+
+# Reverse the latest commit with a new commit
+git revert HEAD
+
+# Review the result
+git log --oneline -3
+git status</code></pre></div></div>
+    <div class="pane"><h3>Notes</h3><ul class="notes"><li><strong class="git-caution">Replaces working contents:</strong> <code>git restore README.md</code> copies from the index by default. Uncommitted changes it overwrites may be unrecoverable.</li><li><code>git revert</code> may open an editor for its commit message and can produce conflicts. Resolve them, stage the result, and use <code>git revert --continue</code>, or cancel with <code>git revert --abort</code>.</li><li><code>git reset --hard</code> moves the branch and overwrites the index and tracked working files. Avoid it as a general undo shortcut.</li><li><code>git reflog</code> can help locate previous local commit positions. It does not save every edit you have ever typed.</li></ul></div>
+  </div>
+</section>
+<section class="lesson" id="stash-tags">
+  <div class="lesson-title"><span class="number">11</span><div><h2>Pause work and mark a release</h2><p>Stashes hold unfinished work temporarily. Tags give a particular commit a lasting name.</p></div></div>
+  <div class="lesson-grid">
+    <div class="pane"><h3>Example</h3><p>If you need to switch tasks, stash unfinished changes. Include untracked files with <code>-u</code>, inspect your stash list, and restore the saved work when you are ready.</p><p>After testing a release, make an annotated tag. A tag stays on that commit as the branch continues to move.</p></div>
+    <div class="pane"><h3>Code</h3><div class="git-code"><button type="button" class="copy-button" aria-label="Copy commands" hidden>Copy</button><pre tabindex="0"><code>git stash push -u -m "Introduction draft"
+git stash list
+git stash pop
+
+# After committing and testing a release:
+git tag -a v1.0.0 -m "First practice release"
+git tag
+git show v1.0.0
+git push origin v1.0.0</code></pre></div></div>
+    <div class="pane"><h3>Notes</h3><ul class="notes"><li><code>stash pop</code> applies the stash and removes it if successful. If it conflicts, the stash is kept.</li><li><code>git stash apply</code> restores the changes while keeping the stash entry.</li><li><code>-u</code> includes untracked files, but not ignored files. A stash is local and is not sent by <code>git push</code>.</li><li>Pushing a branch does not normally publish all your tags. Push the tag you want to share explicitly.</li></ul></div>
+  </div>
+</section>
+<section class="lesson" id="workflow">
+  <div class="lesson-title"><span class="number">12</span><div><h2>Put the workflow together</h2><p>Keep changes focused, check the staged diff, and publish a branch that is ready for review.</p></div></div>
+  <div class="lesson-grid">
+    <div class="pane"><h3>Example</h3><p>For a shared project, start from an updated main and make a feature branch. After editing and checking your work, commit and publish it.</p><p>Your team can then review that branch through its chosen process. A GitHub pull request is a review and merge request on the hosting service. It is different from <code>git pull</code>.</p><p>Once the work is merged remotely, update your local main before starting the next change.</p></div>
+    <div class="pane"><h3>Code</h3><div class="git-code"><button type="button" class="copy-button" aria-label="Copy commands" hidden>Copy</button><pre tabindex="0"><code>git switch main
+git pull --ff-only
+git switch -c clarify-setup
+
+# Edit files and run the project checks.
+git status
+git diff
+git add README.md
+git diff --staged
+git commit -m "Clarify setup instructions"
+git push -u origin clarify-setup
+
+# After the branch is merged remotely:
+git switch main
+git pull --ff-only
+git branch -d clarify-setup</code></pre></div></div>
+    <div class="pane"><h3>Notes</h3><ul class="notes"><li>Run <code>git status</code> whenever you are unsure. It tells you your branch and whether changes are staged, unstaged, or untracked.</li><li>Use a small commit for one coherent change. Review it before pushing.</li><li>After a squash merge, Git may not recognize a local feature branch as merged. Verify the remote result before deciding to force-delete the local branch.</li><li>Use <code>git help command</code>, for example <code>git help restore</code>, to read the full manual.</li></ul></div>
+  </div>
+</section><section class="git-further" aria-labelledby="further-title"><h2 id="further-title">When you are comfortable with the basics</h2><p>These commands are useful once you understand the history you are changing. Try them on a practice branch first.</p><details><summary>Amend your latest local commit</summary><p><code>git commit --amend</code> replaces the latest commit with a new one, using the current staged contents and an editable message. To keep the message, use <code>git commit --amend --no-edit</code>. This changes the commit ID. Avoid amending a commit that others already rely on.</p></details><details><summary>Rebase a private feature branch</summary><p>After <code>git fetch origin</code>, run <code>git rebase origin/main</code> while on your feature branch to replay its commits on the updated main. Resolve conflicts, stage the resolution, and run <code>git rebase --continue</code>. Use <code>git rebase --abort</code> to cancel. Rebase rewrites commit IDs, so agree on a workflow before rebasing shared work.</p></details><details><summary>Copy a commit or inspect an old version</summary><p><code>git cherry-pick COMMIT</code> applies the change from a chosen commit to your current branch as a new commit. Replace <code>COMMIT</code> with its ID. To inspect a past version without moving an existing branch, use <code>git switch --detach COMMIT</code>. This detaches HEAD; create a branch with <code>git switch -c investigation</code> if you want to keep new work there, or return with <code>git switch main</code>.</p></details></section><section id="reference" class="git-reference" aria-labelledby="reference-title"><h2 id="reference-title">Find a command</h2><p class="git-pdf-link"><a href="files/git-command-cheatsheet.pdf" download>Download the two-page Git command cheatsheet (PDF)</a> for a printable reference.</p><p>Uppercase words such as <code>FILE</code>, <code>BRANCH</code>, <code>URL</code>, and <code>COMMIT</code> are placeholders. Replace them with your own values. Keep quotes around messages and paths that contain spaces.</p><div class="git-reference-filters" id="reference-filters" hidden><div><label for="command-search">Search commands and explanations</label><input type="search" id="command-search" placeholder="Try unstage, remote, or history"></div><div><label for="command-category">Category</label><select id="command-category"><option value="">All categories</option><option>Setup</option><option>Inspect</option><option>Save</option><option>Branches</option><option>Remotes</option><option>Undo</option><option>Stash &amp; tags</option><option>Advanced</option><option>Help</option></select></div></div><p id="reference-count" class="git-reference-count" role="status">60 command forms</p><div class="git-table-wrap"><table><caption class="sr-only">Common Git commands and what they do</caption><thead><tr><th scope="col">Command</th><th scope="col">What it does</th><th scope="col"><span class="sr-only">Copy</span></th></tr></thead><tbody><tr data-category="Setup"><td><span class="git-category">Setup</span><code>git --version</code></td><td>Check the installed Git version.</td><td><button type="button" class="git-reference-copy" data-copy="git --version" aria-label="Copy git --version" hidden>Copy</button></td></tr>
+<tr data-category="Setup"><td><span class="git-category">Setup</span><code>git config --global user.name "Your Name"</code></td><td>Set the default author name.</td><td><button type="button" class="git-reference-copy" data-copy="git config --global user.name &quot;Your Name&quot;" aria-label="Copy git config --global user.name &quot;Your Name&quot;" hidden>Copy</button></td></tr>
+<tr data-category="Setup"><td><span class="git-category">Setup</span><code>git config --global user.email "you@example.com"</code></td><td>Set the default author email.</td><td><button type="button" class="git-reference-copy" data-copy="git config --global user.email &quot;you@example.com&quot;" aria-label="Copy git config --global user.email &quot;you@example.com&quot;" hidden>Copy</button></td></tr>
+<tr data-category="Setup"><td><span class="git-category">Setup</span><code>git config --list --show-origin</code></td><td>Inspect configuration and where each value comes from.</td><td><button type="button" class="git-reference-copy" data-copy="git config --list --show-origin" aria-label="Copy git config --list --show-origin" hidden>Copy</button></td></tr>
+<tr data-category="Setup"><td><span class="git-category">Setup</span><code>git init -b main PROJECT</code></td><td>Create a repository in PROJECT with main as its first branch.</td><td><button type="button" class="git-reference-copy" data-copy="git init -b main PROJECT" aria-label="Copy git init -b main PROJECT" hidden>Copy</button></td></tr>
+<tr data-category="Setup"><td><span class="git-category">Setup</span><code>git clone URL</code></td><td>Copy an existing remote repository locally.</td><td><button type="button" class="git-reference-copy" data-copy="git clone URL" aria-label="Copy git clone URL" hidden>Copy</button></td></tr>
+<tr data-category="Inspect"><td><span class="git-category">Inspect</span><code>git status</code></td><td>See your branch and staged, unstaged, or untracked changes.</td><td><button type="button" class="git-reference-copy" data-copy="git status" aria-label="Copy git status" hidden>Copy</button></td></tr>
+<tr data-category="Inspect"><td><span class="git-category">Inspect</span><code>git status --short</code></td><td>Show compact status; the first column is index status and the second is working-tree status.</td><td><button type="button" class="git-reference-copy" data-copy="git status --short" aria-label="Copy git status --short" hidden>Copy</button></td></tr>
+<tr data-category="Inspect"><td><span class="git-category">Inspect</span><code>git diff</code></td><td>Compare tracked working files with the index.</td><td><button type="button" class="git-reference-copy" data-copy="git diff" aria-label="Copy git diff" hidden>Copy</button></td></tr>
+<tr data-category="Inspect"><td><span class="git-category">Inspect</span><code>git diff --staged</code></td><td>Compare the index with HEAD.</td><td><button type="button" class="git-reference-copy" data-copy="git diff --staged" aria-label="Copy git diff --staged" hidden>Copy</button></td></tr>
+<tr data-category="Inspect"><td><span class="git-category">Inspect</span><code>git diff HEAD</code></td><td>Compare tracked working files with HEAD.</td><td><button type="button" class="git-reference-copy" data-copy="git diff HEAD" aria-label="Copy git diff HEAD" hidden>Copy</button></td></tr>
+<tr data-category="Inspect"><td><span class="git-category">Inspect</span><code>git log --oneline --graph --decorate --all</code></td><td>View a compact history graph for all refs.</td><td><button type="button" class="git-reference-copy" data-copy="git log --oneline --graph --decorate --all" aria-label="Copy git log --oneline --graph --decorate --all" hidden>Copy</button></td></tr>
+<tr data-category="Inspect"><td><span class="git-category">Inspect</span><code>git log -- FILE</code></td><td>View history affecting FILE.</td><td><button type="button" class="git-reference-copy" data-copy="git log -- FILE" aria-label="Copy git log -- FILE" hidden>Copy</button></td></tr>
+<tr data-category="Inspect"><td><span class="git-category">Inspect</span><code>git show COMMIT</code></td><td>Inspect a commit and its change.</td><td><button type="button" class="git-reference-copy" data-copy="git show COMMIT" aria-label="Copy git show COMMIT" hidden>Copy</button></td></tr>
+<tr data-category="Inspect"><td><span class="git-category">Inspect</span><code>git show COMMIT:FILE</code></td><td>Read a file from a commit without restoring it.</td><td><button type="button" class="git-reference-copy" data-copy="git show COMMIT:FILE" aria-label="Copy git show COMMIT:FILE" hidden>Copy</button></td></tr>
+<tr data-category="Inspect"><td><span class="git-category">Inspect</span><code>git blame FILE</code></td><td>Find the last commit responsible for each line.</td><td><button type="button" class="git-reference-copy" data-copy="git blame FILE" aria-label="Copy git blame FILE" hidden>Copy</button></td></tr>
+<tr data-category="Save"><td><span class="git-category">Save</span><code>git add FILE</code></td><td>Stage the current contents of FILE.</td><td><button type="button" class="git-reference-copy" data-copy="git add FILE" aria-label="Copy git add FILE" hidden>Copy</button></td></tr>
+<tr data-category="Save"><td><span class="git-category">Save</span><code>git add .</code></td><td>Stage changes under the current directory.</td><td><button type="button" class="git-reference-copy" data-copy="git add ." aria-label="Copy git add ." hidden>Copy</button></td></tr>
+<tr data-category="Save"><td><span class="git-category">Save</span><code>git add -p</code></td><td>Review and stage changes interactively by hunk.</td><td><button type="button" class="git-reference-copy" data-copy="git add -p" aria-label="Copy git add -p" hidden>Copy</button></td></tr>
+<tr data-category="Save"><td><span class="git-category">Save</span><code>git commit -m "Message"</code></td><td>Record the staged contents as a commit.</td><td><button type="button" class="git-reference-copy" data-copy="git commit -m &quot;Message&quot;" aria-label="Copy git commit -m &quot;Message&quot;" hidden>Copy</button></td></tr>
+<tr data-category="Save"><td><span class="git-category">Save</span><code>git mv OLD NEW</code></td><td>Move a tracked file and stage the change.</td><td><button type="button" class="git-reference-copy" data-copy="git mv OLD NEW" aria-label="Copy git mv OLD NEW" hidden>Copy</button></td></tr>
+<tr data-category="Save"><td><span class="git-category">Save</span><code>git rm FILE</code></td><td>Delete a tracked working file and stage its removal.</td><td><button type="button" class="git-reference-copy" data-copy="git rm FILE" aria-label="Copy git rm FILE" hidden>Copy</button></td></tr>
+<tr data-category="Save"><td><span class="git-category">Save</span><code>git rm --cached FILE</code></td><td>Stop tracking a file while keeping its working copy.</td><td><button type="button" class="git-reference-copy" data-copy="git rm --cached FILE" aria-label="Copy git rm --cached FILE" hidden>Copy</button></td></tr>
+<tr data-category="Branches"><td><span class="git-category">Branches</span><code>git branch</code></td><td>List local branches.</td><td><button type="button" class="git-reference-copy" data-copy="git branch" aria-label="Copy git branch" hidden>Copy</button></td></tr>
+<tr data-category="Branches"><td><span class="git-category">Branches</span><code>git branch -a</code></td><td>List local and remote-tracking branches.</td><td><button type="button" class="git-reference-copy" data-copy="git branch -a" aria-label="Copy git branch -a" hidden>Copy</button></td></tr>
+<tr data-category="Branches"><td><span class="git-category">Branches</span><code>git switch -c BRANCH</code></td><td>Create a branch and switch to it.</td><td><button type="button" class="git-reference-copy" data-copy="git switch -c BRANCH" aria-label="Copy git switch -c BRANCH" hidden>Copy</button></td></tr>
+<tr data-category="Branches"><td><span class="git-category">Branches</span><code>git switch BRANCH</code></td><td>Switch to an existing branch.</td><td><button type="button" class="git-reference-copy" data-copy="git switch BRANCH" aria-label="Copy git switch BRANCH" hidden>Copy</button></td></tr>
+<tr data-category="Branches"><td><span class="git-category">Branches</span><code>git merge BRANCH</code></td><td>Merge BRANCH into the current branch.</td><td><button type="button" class="git-reference-copy" data-copy="git merge BRANCH" aria-label="Copy git merge BRANCH" hidden>Copy</button></td></tr>
+<tr data-category="Branches"><td><span class="git-category">Branches</span><code>git merge --abort</code></td><td>Cancel an in-progress merge.</td><td><button type="button" class="git-reference-copy" data-copy="git merge --abort" aria-label="Copy git merge --abort" hidden>Copy</button></td></tr>
+<tr data-category="Branches"><td><span class="git-category">Branches</span><code>git branch -d BRANCH</code></td><td>Delete a local branch after Git’s merged-history check.</td><td><button type="button" class="git-reference-copy" data-copy="git branch -d BRANCH" aria-label="Copy git branch -d BRANCH" hidden>Copy</button></td></tr>
+<tr data-category="Remotes"><td><span class="git-category">Remotes</span><code>git remote -v</code></td><td>List configured remote URLs.</td><td><button type="button" class="git-reference-copy" data-copy="git remote -v" aria-label="Copy git remote -v" hidden>Copy</button></td></tr>
+<tr data-category="Remotes"><td><span class="git-category">Remotes</span><code>git remote add origin URL</code></td><td>Name a remote repository origin.</td><td><button type="button" class="git-reference-copy" data-copy="git remote add origin URL" aria-label="Copy git remote add origin URL" hidden>Copy</button></td></tr>
+<tr data-category="Remotes"><td><span class="git-category">Remotes</span><code>git remote set-url origin URL</code></td><td>Change the URL of origin.</td><td><button type="button" class="git-reference-copy" data-copy="git remote set-url origin URL" aria-label="Copy git remote set-url origin URL" hidden>Copy</button></td></tr>
+<tr data-category="Remotes"><td><span class="git-category">Remotes</span><code>git remote add upstream URL</code></td><td>Add another remote, often the original project behind a fork.</td><td><button type="button" class="git-reference-copy" data-copy="git remote add upstream URL" aria-label="Copy git remote add upstream URL" hidden>Copy</button></td></tr>
+<tr data-category="Remotes"><td><span class="git-category">Remotes</span><code>git fetch origin</code></td><td>Download history and update remote-tracking refs without merging.</td><td><button type="button" class="git-reference-copy" data-copy="git fetch origin" aria-label="Copy git fetch origin" hidden>Copy</button></td></tr>
+<tr data-category="Remotes"><td><span class="git-category">Remotes</span><code>git log --oneline main..origin/main</code></td><td>List commits on origin/main that are not on local main.</td><td><button type="button" class="git-reference-copy" data-copy="git log --oneline main..origin/main" aria-label="Copy git log --oneline main..origin/main" hidden>Copy</button></td></tr>
+<tr data-category="Remotes"><td><span class="git-category">Remotes</span><code>git pull --ff-only</code></td><td>Fetch and fast-forward the current branch from its upstream; refuse divergence.</td><td><button type="button" class="git-reference-copy" data-copy="git pull --ff-only" aria-label="Copy git pull --ff-only" hidden>Copy</button></td></tr>
+<tr data-category="Remotes"><td><span class="git-category">Remotes</span><code>git push -u origin BRANCH</code></td><td>Publish BRANCH and set its upstream.</td><td><button type="button" class="git-reference-copy" data-copy="git push -u origin BRANCH" aria-label="Copy git push -u origin BRANCH" hidden>Copy</button></td></tr>
+<tr data-category="Remotes"><td><span class="git-category">Remotes</span><code>git push</code></td><td>Push according to the branch’s upstream and push configuration.</td><td><button type="button" class="git-reference-copy" data-copy="git push" aria-label="Copy git push" hidden>Copy</button></td></tr>
+<tr data-category="Remotes"><td><span class="git-category">Remotes</span><code>git push origin --delete BRANCH</code></td><td>Delete a branch on origin. Check that the shared branch is no longer needed.</td><td><button type="button" class="git-reference-copy" data-copy="git push origin --delete BRANCH" aria-label="Copy git push origin --delete BRANCH" hidden>Copy</button></td></tr>
+<tr data-category="Undo"><td><span class="git-category">Undo</span><code>git restore --staged FILE</code></td><td>Unstage FILE while keeping working edits.</td><td><button type="button" class="git-reference-copy" data-copy="git restore --staged FILE" aria-label="Copy git restore --staged FILE" hidden>Copy</button></td></tr>
+<tr data-category="Undo"><td><span class="git-category">Undo</span><code>git restore FILE</code></td><td>Replace FILE with its staged contents. Discards unstaged edits.</td><td><button type="button" class="git-reference-copy" data-copy="git restore FILE" aria-label="Copy git restore FILE" hidden>Copy</button></td></tr>
+<tr data-category="Undo"><td><span class="git-category">Undo</span><code>git revert COMMIT</code></td><td>Create a new commit reversing COMMIT; may require conflict resolution.</td><td><button type="button" class="git-reference-copy" data-copy="git revert COMMIT" aria-label="Copy git revert COMMIT" hidden>Copy</button></td></tr>
+<tr data-category="Undo"><td><span class="git-category">Undo</span><code>git revert --continue</code></td><td>Finish a revert after resolving and staging conflicts.</td><td><button type="button" class="git-reference-copy" data-copy="git revert --continue" aria-label="Copy git revert --continue" hidden>Copy</button></td></tr>
+<tr data-category="Undo"><td><span class="git-category">Undo</span><code>git revert --abort</code></td><td>Cancel an in-progress revert.</td><td><button type="button" class="git-reference-copy" data-copy="git revert --abort" aria-label="Copy git revert --abort" hidden>Copy</button></td></tr>
+<tr data-category="Undo"><td><span class="git-category">Undo</span><code>git reflog</code></td><td>Inspect recent local movements of HEAD to help locate older commits.</td><td><button type="button" class="git-reference-copy" data-copy="git reflog" aria-label="Copy git reflog" hidden>Copy</button></td></tr>
+<tr data-category="Stash &amp; tags"><td><span class="git-category">Stash &amp; tags</span><code>git stash push -u -m "Message"</code></td><td>Save tracked and untracked unfinished changes locally, excluding ignored files.</td><td><button type="button" class="git-reference-copy" data-copy="git stash push -u -m &quot;Message&quot;" aria-label="Copy git stash push -u -m &quot;Message&quot;" hidden>Copy</button></td></tr>
+<tr data-category="Stash &amp; tags"><td><span class="git-category">Stash &amp; tags</span><code>git stash list</code></td><td>List saved stashes.</td><td><button type="button" class="git-reference-copy" data-copy="git stash list" aria-label="Copy git stash list" hidden>Copy</button></td></tr>
+<tr data-category="Stash &amp; tags"><td><span class="git-category">Stash &amp; tags</span><code>git stash apply</code></td><td>Apply the latest stash and keep its entry.</td><td><button type="button" class="git-reference-copy" data-copy="git stash apply" aria-label="Copy git stash apply" hidden>Copy</button></td></tr>
+<tr data-category="Stash &amp; tags"><td><span class="git-category">Stash &amp; tags</span><code>git stash pop</code></td><td>Apply the latest stash and remove it if successful.</td><td><button type="button" class="git-reference-copy" data-copy="git stash pop" aria-label="Copy git stash pop" hidden>Copy</button></td></tr>
+<tr data-category="Stash &amp; tags"><td><span class="git-category">Stash &amp; tags</span><code>git tag -a TAG -m "Message"</code></td><td>Make an annotated tag at HEAD.</td><td><button type="button" class="git-reference-copy" data-copy="git tag -a TAG -m &quot;Message&quot;" aria-label="Copy git tag -a TAG -m &quot;Message&quot;" hidden>Copy</button></td></tr>
+<tr data-category="Stash &amp; tags"><td><span class="git-category">Stash &amp; tags</span><code>git tag</code></td><td>List tags.</td><td><button type="button" class="git-reference-copy" data-copy="git tag" aria-label="Copy git tag" hidden>Copy</button></td></tr>
+<tr data-category="Stash &amp; tags"><td><span class="git-category">Stash &amp; tags</span><code>git push origin TAG</code></td><td>Publish a specific tag.</td><td><button type="button" class="git-reference-copy" data-copy="git push origin TAG" aria-label="Copy git push origin TAG" hidden>Copy</button></td></tr>
+<tr data-category="Advanced"><td><span class="git-category">Advanced</span><code>git commit --amend --no-edit</code></td><td>Replace the latest commit using staged contents, keeping its message. Rewrites history.</td><td><button type="button" class="git-reference-copy" data-copy="git commit --amend --no-edit" aria-label="Copy git commit --amend --no-edit" hidden>Copy</button></td></tr>
+<tr data-category="Advanced"><td><span class="git-category">Advanced</span><code>git rebase origin/main</code></td><td>Replay current-branch commits on origin/main. Rewrites history.</td><td><button type="button" class="git-reference-copy" data-copy="git rebase origin/main" aria-label="Copy git rebase origin/main" hidden>Copy</button></td></tr>
+<tr data-category="Advanced"><td><span class="git-category">Advanced</span><code>git rebase --continue</code></td><td>Continue a rebase after resolving and staging conflicts.</td><td><button type="button" class="git-reference-copy" data-copy="git rebase --continue" aria-label="Copy git rebase --continue" hidden>Copy</button></td></tr>
+<tr data-category="Advanced"><td><span class="git-category">Advanced</span><code>git rebase --abort</code></td><td>Cancel an in-progress rebase.</td><td><button type="button" class="git-reference-copy" data-copy="git rebase --abort" aria-label="Copy git rebase --abort" hidden>Copy</button></td></tr>
+<tr data-category="Advanced"><td><span class="git-category">Advanced</span><code>git cherry-pick COMMIT</code></td><td>Apply one commit’s change as a new commit on the current branch.</td><td><button type="button" class="git-reference-copy" data-copy="git cherry-pick COMMIT" aria-label="Copy git cherry-pick COMMIT" hidden>Copy</button></td></tr>
+<tr data-category="Advanced"><td><span class="git-category">Advanced</span><code>git switch --detach COMMIT</code></td><td>Inspect a commit with detached HEAD. Create a branch before keeping new work.</td><td><button type="button" class="git-reference-copy" data-copy="git switch --detach COMMIT" aria-label="Copy git switch --detach COMMIT" hidden>Copy</button></td></tr>
+<tr data-category="Help"><td><span class="git-category">Help</span><code>git help COMMAND</code></td><td>Open the full manual for a command, such as git help add.</td><td><button type="button" class="git-reference-copy" data-copy="git help COMMAND" aria-label="Copy git help COMMAND" hidden>Copy</button></td></tr></tbody></table></div><p id="reference-empty" hidden>No commands match. Try a shorter search or another category.</p></section>
+<section class="git-exercise" aria-labelledby="exercise-title"><h2 id="exercise-title">Try it without the walkthrough</h2><ol><li>Create a practice repository and commit a README.</li><li>Make two edits to that file, staging only the first version before you commit. Use status and both diffs to explain what remains.</li><li>Create a branch, make a focused commit, and merge it back into main.</li><li>Unstage an edit without losing it, then use revert to reverse a committed change.</li><li>If you have a remote repository, publish a branch and fetch its history from another local clone.</li></ol><p>If something surprises you, inspect it with <code>git status</code>, <code>git diff</code>, and <code>git log</code> before changing more history.</p></section>
+<p class="git-return"><a href="learn-index.html">Back to Teaching Materials</a></p>
+</main>
+<footer class="site-footer wide"><span>K0P1</span><nav class="footer-socials icon-links" aria-label="Social links"><a class="social-icon" href="https://github.com/K0p1-Git" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8.5 20.5v-3.1c-3.3.5-4.2-1.3-4.8-2.4-.4-.7-.9-1.1-1.4-1.3M15.5 21v-3.8c0-1.1-.4-1.9-1-2.4 3.5-.4 5.7-1.8 5.7-5.3 0-1.3-.4-2.4-1.3-3.3.2-.8.2-1.9-.3-3.1-1.3 0-2.5.6-3.6 1.3a13 13 0 0 0-6 0C7.9 3.7 6.7 3.1 5.4 3.1c-.5 1.2-.5 2.3-.3 3.1-.9.9-1.3 2-1.3 3.3 0 3.5 2.2 4.9 5.7 5.3-.6.5-1 1.3-1 2.4V21"/></svg></a><a class="social-icon" href="https://www.linkedin.com/in/jasonkkf/" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7.5 10v7M11.5 17v-7m0 3a3 3 0 0 1 6 0v4"/><circle cx="7.5" cy="7" r=".8" fill="currentColor" stroke="none"/></svg></a></nav></footer>
+</body>
+</html>
