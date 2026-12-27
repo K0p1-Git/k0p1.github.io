@@ -116,7 +116,7 @@ Preserve the image's aspect ratio and show the entire title. Avoid a large full-
 ## Images, icons, and social links
 
 - Use the user's current profile photo, `image/profile.jpg`. Keep its aspect ratio, crop through layout styles when appropriate, and avoid stretching it.
-- About uses a circular 108px portrait on desktop and 80px on mobile. The homepage uses an 84px portrait on desktop and 60px on mobile.
+- The homepage uses a circular 84px portrait on desktop and 60px on mobile. About focuses on research interests, teaching, and contact information without repeating the homepage portrait or introduction.
 - Keep blog article figures within the article's text width. Preview thumbnails can be smaller than article images.
 - Give images useful alt text and intrinsic width and height attributes.
 - Social icon groups contain GitHub and LinkedIn. Do not add other services without a request.
@@ -144,6 +144,16 @@ The approved homepage uses:
 
 Keep homepage-specific layout rules in `home.css`, scoped through the homepage class and its components. Keep direct links simple; article previews and lesson rows have the interactive tint. Future layout proposals still require review before publishing.
 
+## About and video posts
+
+- About uses the heading **Behind the pages** and sections for research interests, interactive teaching, and CV/contact links. Keep the homepage biography on Home.
+- Research interests use a definition list with labels beside the descriptions on desktop and above them on mobile. Keep these rules scoped through `.about-story` in `about.css`.
+- Link concrete examples of work from the relevant interest, including inference optimisation and local-model orchestration posts.
+- Video articles use a native player with controls, inline mobile playback, a poster image, and metadata-only preloading. Do not autoplay the video.
+- Keep the player within the article width at a 16:9 aspect ratio. Use `video-post.css` for article-specific presentation.
+- Publish the approved 1080p web copy with its original audio track. Keep source originals and quality-comparison tools outside the repository.
+- Update both the blog listing and the homepage latest-post preview when publishing a new article. Include the authored date and matching thumbnail.
+
 ## Files and change scope
 
 | File | Responsibility |
@@ -154,6 +164,8 @@ Keep homepage-specific layout rules in `home.css`, scoped through the homepage c
 | `learn.css` and `learn.js` | Catalog layout, filtering, and group behaviour |
 | `blog.css` | Blog previews and article reading styles |
 | `home.css` | Approved homepage introduction, lesson rows, post preview, and footer layout |
+| `about.css` | About interests, teaching rationale, and contact layout |
+| `video-post.css` | Embedded video and prompt presentation in blog articles |
 | `git.css` and `git.js` | Git lesson presentation and practice repository |
 | `ai/course.css` and `ai/workbench.css` | AI course diagrams, controls, and lesson workbench |
 

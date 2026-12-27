@@ -1,0 +1,22 @@
+/* About page layout. */
+.about-story .reading { padding-top: 48px; padding-bottom: 8px; }
+.about-top-links { display: flex; flex-wrap: wrap; gap: 12px 24px; margin-bottom: 0; font-size: .875rem; }
+.about-story .text-section { margin-top: 36px; }
+.about-story .text-section h2 { font-size: 1.35rem; margin-bottom: 18px; }
+.about-interests { margin: 0; border-top: 1px solid var(--line); }
+.about-interests > div { display: grid; grid-template-columns: 156px minmax(0, 1fr); gap: 24px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+.about-interests dt { font-size: 1rem; font-weight: 600; line-height: 1.6; color: var(--heading); }
+.about-interests dd { min-width: 0; margin: 0; font-size: 1rem; line-height: 1.7; }
+.about-interests dd p { margin: 0 0 16px; }
+.about-interests dd p:last-child { margin-bottom: 0; }
+.about-contact { padding-top: 26px; border-top: 1px solid var(--line); }
+.about-contact p:last-child { margin-bottom: 0; }
+.about-story .site-footer { margin-top: 34px; }
+@media (max-width: 600px) {
+  .about-story .reading { padding-top: 32px; }
+  .about-story .text-section { margin-top: 30px; }
+  .about-story .text-section h2 { font-size: 1.25rem; margin-bottom: 16px; }
+  .about-interests > div { grid-template-columns: minmax(0, 1fr); gap: 6px; padding-block: 16px; }
+  .about-interests dt, .about-interests dd { font-size: 1rem; }
+  .about-contact { padding-top: 24px; }
+}

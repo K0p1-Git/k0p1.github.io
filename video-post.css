@@ -1,0 +1,10 @@
+.post-video { display: block; width: 100%; max-width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: contain; background: #000; border: 1px solid var(--line); border-radius: 3px; }
+.video-blog .post-video { margin: 0 0 32px; }
+.video-blog article > ul { padding-left: 24px; margin-block: 18px 28px; }
+.video-blog article > ul li { padding-left: 3px; margin-bottom: 9px; }
+.video-prompt { margin: 22px 0 32px; padding: 20px 24px; border-left: 2px solid var(--control-line); background: var(--surface-soft); font-size: .95em; }
+.video-prompt p:last-child { margin-bottom: 0; }
+@media (max-width: 600px) {
+  .video-prompt { padding: 16px; }
+  .video-blog .post-video { margin-bottom: 24px; }
+}
